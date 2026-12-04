@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mot AI Fluency – pilotkurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Samma serie som Strategi nivå 1, System Dynamics och Python: lugn arbetsbok, tydliga arbetsdelar.
+   Varje modul: verktyg högst upp, teori, gissa först-kort, ditt eget arbete, självtest. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11151b,#e9ecf1);--mut:light-dark(#5a6270,#9aa3b1);--line:light-dark(#dfe3ea,#2a303a);--panel:light-dark(#f3f6fa,#161a21);--water:light-dark(#1557d6,#5b93ff);--waterl:light-dark(#d9e6ff,#1b2c4d);--hot:light-dark(#d9480f,#ff7a3d);--hotl:light-dark(#ffe6d9,#3b2217);--ok:light-dark(#1f7a3d,#57c27a);--okl:light-dark(#e1f4e7,#15301f);--band:light-dark(#0f2a5c,#0b1730)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;margin-top:.2em}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--water)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(24px,3.5vw,52px)}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+nav.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;min-height:58px;padding-block:6px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:17px;margin-right:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{color:#cfdcff;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.tabs a[aria-current=page]{background:#fff;color:#0f2a5c}
+.tabs a .ck{font-size:13px;color:#7fe0a0}
+.prog{font-size:14px;color:#cfdcff;white-space:nowrap}
+.view{display:none}
+.view.on{display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.grid2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.ctl{margin-bottom:12px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--water);white-space:nowrap}
+.ctl small{display:block;color:var(--mut);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--water);height:32px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--water)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+button.pri{background:var(--water);border-color:var(--water);color:#fff}
+button.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--water);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font:800 clamp(20px,2.4vw,26px) Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.say{font-size:14px;min-height:36px;padding:0 12px;color:var(--mut)}
+.sec{border-top:1px solid var(--line)}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 22px}
+.lv{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lv.on{border-color:var(--water);background:var(--waterl)}
+.lv b{font-family:Archivo,sans-serif;font-size:17px}
+.lv p{font-size:14px;color:var(--mut);margin:.2em 0 0}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.st .n{font:800 22px Archivo,sans-serif;color:var(--mut)}
+.st h3{font-size:15px;margin:.2em 0 .3em}
+.st p{font-size:13px;color:var(--mut);margin:0}
+.st.pilot{border-color:var(--water);background:var(--waterl)}
+.st.pilot .n{color:var(--water)}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 8px;background:var(--water);color:#fff;margin-top:6px;text-decoration:none}
+.chip.g{background:var(--line);color:var(--mut)}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--bg)}
+.q p{font-weight:600;margin-bottom:.5em}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:8px;cursor:pointer}
+.q label:hover{background:var(--panel)}
+.q input{width:18px;height:18px;margin-top:3px;flex:none}
+.fb{font-size:15px;margin-top:6px;display:none}
+.fb.on{display:block}
+.fb.r{color:var(--ok)}
+.fb.w{color:var(--hot)}
+.eq{font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.card .ans{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.card .ans.on{display:block}
+.note{font-size:13px;color:var(--mut)}
+.task{border-left:4px solid var(--water);background:var(--panel);border-radius:0 12px 12px 0;padding:16px 18px}
+.task ol{margin:0;padding-left:1.3em;max-width:68ch}
+.done{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+ul{padding-left:1.2em;max-width:68ch}
+li{margin-bottom:.35em}
+.cU{color:var(--hot);font-weight:600}.cF{color:var(--water);font-weight:600}.cS{color:var(--ok);font-weight:600}
+.warn{background:var(--hotl);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
+.okmsg{background:var(--okl);border-radius:10px;padding:10px 12px;font-size:15px;margin:0}
+/* pricing game */
+.mx{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:14px}
+.mx .h{font-weight:600;color:var(--mut);display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
+.mx .c{border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;background:var(--bg);font-variant-numeric:tabular-nums;transition:background .2s}
+.mx .c b{font:800 22px Archivo,sans-serif}
+.mx .c .y{color:var(--water)}.mx .c .r{color:var(--hot)}
+.mx .c.last{border:2px solid var(--ink);background:var(--waterl)}
+.hist{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:12px 0}
+.hist div{border:1px solid var(--line);border-radius:8px;text-align:center;font-size:12px;padding:4px 0;line-height:1.35;color:var(--mut)}
+.hist div i{display:block;font-style:normal;font-weight:600}
+.hist .H{color:var(--water)}.hist .L{color:var(--hot)}
+.bars .br{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.bars .tr{height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.bars .tr i{display:block;height:100%;border-radius:6px}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* game tree */
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:center}
+.node{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.node.pick{border:2px solid var(--water);background:var(--waterl)}
+.node small{display:block;color:var(--mut);font-size:13px}
+.leafs{display:grid;gap:8px}
+.leaf{display:flex;justify-content:space-between;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.leaf.pick{border:2px solid var(--water);background:var(--waterl)}
+.leaf span{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:1000px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.grid2,.grid2e{grid-template-columns:minmax(0,1fr)}.tree{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.levels{grid-template-columns:minmax(0,1fr)}.fig{min-height:320px}table{font-size:13px}th,td{padding:6px 4px}.brand{width:100%}.hist{grid-template-columns:repeat(5,minmax(0,1fr))}.bars .br{grid-template-columns:7em minmax(0,1fr) 4em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* AI Fluency-tillägg */
+.sys{display:grid;grid-template-columns:1fr 2.2fr 1fr;grid-template-rows:auto auto auto auto;gap:8px;font-size:14px}
+.sys .b{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);cursor:pointer;transition:background .15s,border-color .15s}
+.sys .b b{display:block;font-family:Archivo,Inter,sans-serif;font-size:15px}
+.sys .b span{color:var(--mut);font-size:13px}
+.sys .b:hover,.sys .b.on{border-color:var(--water);background:var(--waterl)}
+.sys .inp{grid-column:1;grid-row:1/4}.sys .out{grid-column:3;grid-row:1/4;background:var(--band);color:#fff;border-color:var(--band)}
+.sys .out span{color:#cfdcff}.sys .out:hover,.sys .out.on{background:#173a7a}
+.sys .gov{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0;background:none;cursor:default}
+.sys .d4{grid-column:2;grid-row:2}
+.sys .med{grid-column:2;grid-row:3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;border:0;background:none;cursor:default}
+.sys .loop{grid-column:1/4;grid-row:4;text-align:center}
+.sysmsg{margin-top:10px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.zone{border:1px solid var(--line);border-radius:12px;padding:12px;min-height:150px;background:var(--bg);transition:background .2s,border-color .2s}
+.zone h3{font-size:15px;margin-bottom:.3em}.zone p{font-size:13px;color:var(--mut);margin:0}
+.zone.on{border:2px solid var(--water);background:var(--waterl)}
+.zone .mk{display:none;margin-top:10px;font-weight:600;font-size:14px;color:var(--water)}
+.zone.on .mk{display:block}
+.tg{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.tg input{width:18px;height:18px}
+.steps{display:grid;gap:8px}
+.stp{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) minmax(0,1.2fr);gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:14px}
+.stp select{min-height:36px;font-size:14px;width:100%}
+.stp .out{font-weight:700;text-align:center;border-radius:8px;padding:6px 4px;font-size:13px}
+.o-A{background:var(--waterl);color:var(--water)}.o-T{background:var(--okl);color:var(--ok)}.o-M{background:var(--hotl);color:var(--hot)}
+.stp.hd{border:0;background:none;font-size:12px;color:var(--mut);font-weight:600;padding-block:0}
+.stp label.rv{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mut);justify-content:center}
+.prompt{font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;white-space:pre-wrap;min-height:120px}
+.prompt i{font-style:normal;color:var(--mut);font-size:12px;font-family:Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.src{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.src ul{margin:.3em 0 0}
+.answer{font-size:16px;line-height:1.8;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tok{cursor:pointer;border-radius:4px;padding:1px 2px;transition:background .15s}
+.tok:hover{background:var(--panel);outline:1px dashed var(--mut)}
+.tok.flag{background:var(--hotl);outline:1px solid var(--hot)}
+.tok.err.show{text-decoration:underline wavy var(--hot) 2px;text-underline-offset:4px}
+.tok.err.show.flag{background:var(--okl);outline-color:var(--ok)}
+.tok sup{color:var(--hot);font-weight:700;font-size:11px}
+.items{display:grid;gap:6px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);font-size:14px}
+.it .seg button{min-height:34px;font-size:13px;padding:0 10px}
+.it .fbx{grid-column:1/3;font-size:13px;display:none}
+.it .fbx.on{display:block}
+.it.r{border-color:var(--ok)}.it.w{border-color:var(--hot)}
+.seg button.g[aria-pressed=true]{background:var(--ok)}.seg button.y[aria-pressed=true]{background:#b7791f}.seg button.rd[aria-pressed=true]{background:var(--hot)}
+.risk{font:800 clamp(28px,3vw,36px) Archivo,sans-serif}
+.risk.L{color:var(--ok)}.risk.M{color:#b7791f}.risk.H{color:var(--hot)}
+.ckl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ckl h3{font-size:15px}
+.ckl label{display:flex;gap:8px;align-items:flex-start;font-size:14px;padding:4px 0;cursor:pointer}
+.ckl input{width:17px;height:17px;margin-top:2px;flex:none}
+.ladder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.ladder div{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;color:var(--mut);background:var(--bg)}
+.ladder div b{display:block;font:800 16px Archivo,sans-serif;color:var(--ink)}
+.ladder div.on{border:2px solid var(--water);background:var(--waterl)}
+.sa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sa .seg button{min-height:34px;min-width:36px;padding:0 8px;font-size:13px}
+textarea{width:100%;font:15px/1.5 Inter,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.rp{margin-bottom:14px}.rp label{display:block;font-weight:600;margin-bottom:2px}.rp small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.green{border-left:4px solid var(--ok);background:var(--okl);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+@media(max-width:820px){.stp.hd{display:none}.sys{grid-template-columns:1fr}.sys .inp,.sys .out,.sys .gov,.sys .d4,.sys .med,.sys .loop{grid-column:1;grid-row:auto}.stp{grid-template-columns:1fr 1fr}.ckl,.ladder{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.zones{grid-template-columns:1fr}.ckl,.ladder{grid-template-columns:1fr}}
+@media print{nav.top,.say,.done,button{display:none!important}.view{display:block!important}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <div class="brand">Mot AI Fluency</div>
+  <div class="tabs">
+    <a href="#oversikt" data-v="oversikt">Översikt</a>
+    <a href="#modul-1" data-v="modul-1">1 Maskinen <span class="ck" id="ck1"></span></a>
+    <a href="#modul-2" data-v="modul-2">2 Delegation <span class="ck" id="ck2"></span></a>
+    <a href="#modul-3" data-v="modul-3">3 Description <span class="ck" id="ck3"></span></a>
+    <a href="#modul-4" data-v="modul-4">4 Discernment <span class="ck" id="ck4"></span></a>
+    <a href="#modul-5" data-v="modul-5">5 Diligence <span class="ck" id="ck5"></span></a>
+    <a href="#modul-6" data-v="modul-6">6 Verktyg <span class="ck" id="ck6"></span></a>
+    <a href="#modul-7" data-v="modul-7">7 Validering <span class="ck" id="ck7"></span></a>
+    <a href="#modul-8" data-v="modul-8">8 Plan <span class="ck" id="ck8"></span></a>
+  </div>
+  <div class="prog" id="prog">0 av 8 moduler klara</div>
+</div></nav>
+
+<main>
+<!-- ================= ÖVERSIKT ================= -->
+<section class="view" id="v-oversikt">
+  <div class="band"><div class="wrap">
+    <h1>Mot AI Fluency</h1>
+    <p class="lead">En svensk, interaktiv kurs i att arbeta med generativ AI på sätt som är effektiva, resurseffektiva, etiska och säkra. Kursen bygger på fyra kurser i Anthropic Academy och förberedelsekursen för Claude Certified Associate – Foundations, och lägger till Consids process för att validera och verifiera varje AI-stödd leverans. Den omfattar åtta pass à cirka två timmar.</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>AI Fluency-systemet</h3>
+        <p class="note">Kursens röda tråd. Principer och governance styr, 4D gör arbetet, maskinen, lägena och verktygen möjliggör, och målet är måttstocken. Klicka på en del för att se var den tas upp.</p>
+        <div class="sys" id="sys">
+          <div class="b inp" data-c="input"><b>Input</b><span>Verksamhetens behov. Delegation mapping: reversibility, stakes, accountability</span></div>
+          <div class="gov"><div class="b" data-c="principles"><b>Principles</b><span>Sex principer</span></div><div class="b" data-c="governance"><b>Governance</b><span>Bedöm, klassa, granska, kontrollera</span></div></div>
+          <div class="b d4" data-c="4d"><b>The 4D framework</b><span>Delegation · Description · Discernment · Diligence</span></div>
+          <div class="med"><div class="b" data-c="machine"><b>The machine</b><span>Fyra egenskaper</span></div><div class="b" data-c="modes"><b>Modes</b><span>Automation, augmentation, agency</span></div><div class="b" data-c="tools"><b>AI tools</b><span>Funktioner, kontext, konfiguration</span></div></div>
+          <div class="b out" data-c="goal"><b>The goal: AI Fluency</b><span>Effective · Efficient · Ethical · Safe</span></div>
+          <div class="b loop" data-c="loop"><b>Feedback loop</b><span>Validera och verifiera varje leverans → mät → väx i mognad → testa om när modellerna ändras</span></div>
+        </div>
+        <p class="okmsg sysmsg" id="sysMsg">Välj en del av systemet.</p>
+      </div>
+      <div>
+        <div class="route" id="route" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+        <p class="note" style="margin-top:10px">Klicka på ett pass för att börja. Gör passen i ordning: varje pass bygger på de tidigare, och pass 8 samlar ditt eget arbete i en plan.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>Så arbetar du i kursen</h2><button class="say" data-say="#how">▶ Läs upp</button></div>
+      <div id="how">
+        <p><b>Gissa först, pröva sedan.</b> Varje modul har ett verktyg och experiment där du ska förutsäga resultatet innan du ser det. AI ser ofta rätt ut. Gissningen visar var din intuition om maskinen brister, och det är där verifieringen behövs.</p>
+        <p><b>Övningarna är inbyggda.</b> De tolv övningarna i övningshäftet finns här som verktyg, experiment och uppgifter. Facit visas när du har gissat.</p>
+        <p><b>Ditt eget arbete.</b> Välj tidigt ett återkommande arbetsflöde och en leverans du själv tar fram. Varje pass slutar med en uppgift om just dem. I pass 8 blir det en plan för de närmaste 90 dagarna.</p>
+        <p class="green"><b>Bara grön data.</b> Allt övningsmaterial är påhittat eller offentligt. Ladda inte upp kunddata, personuppgifter eller annan gul eller röd data när du övar.</p>
+        <p><b>Uppläsning</b> använder webbläsarens inbyggda svenska röst. <b>Framsteg</b> sparas i den här webbläsaren.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Kursens mål</h2>
+      <p>Efter kursen ska du kunna:</p>
+      <ul>
+        <li>förklara hur generativ AI beter sig och var gränserna går, och välja rätt åtgärd när något går fel</li>
+        <li>delegera medvetet, beskriva precist, bedöma kritiskt och agera ansvarsfullt med de fyra D:na</li>
+        <li>klassa data och risk innan du börjar, och välja kontroll i proportion till vad som står på spel</li>
+        <li>arbeta strukturerat i ett AI-verktyg: prompta, felsöka, verifiera och konfigurera</li>
+        <li>tillämpa sexstegsprocessen på en verklig leverans och planera din väg mot nivån Fluent</li>
+      </ul>
+      <h3>Tidsåtgång per pass</h3>
+      <p>Ungefär 45 minuter teori, 30 minuter med verktyg, experiment och självtest, och 45 minuter på ditt eget arbete.</p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Övningshäftets övningar i kursen</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Övning i häftet</th><th>Tränar</th><th>I den här kursen</th></tr></thead>
+      <tbody>
+        <tr><td>1 Hitta hallucinationen</td><td>The machine</td><td>Ditt eget arbete i pass 1</td></tr>
+        <tr><td>2 Sortera uppgifter på capability spectrum</td><td>The machine</td><td>Verktyget i pass 1</td></tr>
+        <tr><td>3 Kartlägg ett eget arbetsflöde</td><td>Input, Modes</td><td>Verktyget och ditt eget arbete i pass 2</td></tr>
+        <tr><td>4 Skriv om en vag prompt</td><td>The 4D framework</td><td>Promptbyggaren i pass 3</td></tr>
+        <tr><td>5 Spåra Description-felet</td><td>The 4D framework</td><td>Fall A–D i pass 3</td></tr>
+        <tr><td>6 Bedöm ett svar med inplanterade fel</td><td>The 4D framework</td><td>Verktyget i pass 4</td></tr>
+        <tr><td>7 Gör svaret kontrollerbart</td><td>The 4D framework</td><td>Ditt eget arbete i pass 4</td></tr>
+        <tr><td>8 Klassa data och bedöm användningsfall</td><td>Governance</td><td>Verktyget i pass 5</td></tr>
+        <tr><td>9 Tre varv i loopen</td><td>The 4D framework</td><td>Ditt eget arbete i pass 3</td></tr>
+        <tr><td>10 Konfigurera en gång</td><td>AI tools</td><td>Verktyget och ditt eget arbete i pass 6</td></tr>
+        <tr><td>11 Kör processen på en verklig leverans</td><td>Feedback loop, Governance</td><td>Verktyget i pass 7 och planen i pass 8</td></tr>
+        <tr><td>12 Självskattning och 90-dagarsplan</td><td>Feedback loop, The goal</td><td>Pass 8</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px">Ska du leda kursen för en grupp? Gör övningarna individuellt eller i par och avsätt tid för eftersamtalet efter varje övning. Det är där det mesta av lärandet sker.</p>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 1 ================= -->
+<section class="view" id="v-modul-1">
+  <div class="band"><div class="wrap">
+    <h1>Modul 1: Känn maskinen</h1>
+    <p class="lead">Målet är inte AI-användning utan AI Fluency. För att komma dit behöver du veta vad maskinen faktiskt gör. Verktyget visar capability spectrum: var AI är stark, var den hjälper men du måste verifiera, och var en människa måste äga arbetet. Välj en uppgift och slå på verktygets funktioner.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="zones">
+          <div class="zone" id="z0"><h3>AI är stark</h3><p>Använd – kontrollera som vanligt</p><div class="mk">◆ Uppgiften hamnar här</div></div>
+          <div class="zone" id="z1"><h3>AI hjälper – du verifierar</h3><p>Förankra, sedan kontrollera</p><div class="mk">◆ Uppgiften hamnar här</div></div>
+          <div class="zone" id="z2"><h3>Du äger det</h3><p>Tillför underlaget, eller behåll hos människan</p><div class="mk">◆ Uppgiften hamnar här</div></div>
+        </div>
+        <p id="cMsg" class="okmsg"></p>
+      </div>
+      <div class="panel">
+        <div class="ctl"><label for="cTask">Uppgift</label><select id="cTask" style="width:100%"></select><small>Tolv uppgiftskort från övning 2</small></div>
+        <label class="tg"><input type="checkbox" id="cWeb"> Webbsökning eller research</label>
+        <label class="tg"><input type="checkbox" id="cDoc"> Bifogat dokument eller kunskapsbas</label>
+        <label class="tg"><input type="checkbox" id="cCode"> Code execution</label>
+        <div class="row" style="margin-top:8px"><button id="cReset">Återställ</button></div>
+        <div class="stats">
+          <div class="stat"><b id="cProp">–</b><span>Avgörande egenskap</span></div>
+          <div class="stat"><b id="cZone">–</b><span>Zon</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>1.1 Målet: AI Fluency, inte bara AI-användning</h2><button class="say" data-say="#t11">▶ Läs upp</button></div>
+    <div id="t11" class="grid2e">
+      <div>
+        <p>AI Fluency Framework, av Rick Dakan, Joseph Feller och Anthropic, definierar AI Fluency som <b>förmågan att arbeta med AI-system på sätt som är effektiva, resurseffektiva, etiska och säkra</b>. Tillgång till verktyg är billig. Förmågan att använda dem väl är det som skiljer.</p>
+        <p>AI förstärker omdömet hos den som använder den, på gott och ont. Overifierat material skapar dolda kostnader: omarbete, fel och risk. Därför ska varje AI-stödd leverans hålla samma nivå som mänskligt arbete, och användningen ska vara öppen, spårbar och försvarbar mot kunder och tillsynsmyndigheter.</p>
+      </div>
+      <div>
+        <ul>
+          <li><b>Effective:</b> resultatet löser faktiskt verksamhetsproblemet.</li>
+          <li><b>Efficient:</b> mindre tid, kostnad och omarbete än alternativet, verifieringen inräknad.</li>
+          <li><b>Ethical:</b> respekterar människor, data, rättigheter och regler.</li>
+          <li><b>Safe:</b> utsätter inte verksamheten för oacceptabel risk.</li>
+        </ul>
+        <p class="note">EU:s AI Act (art. 4) kräver att organisationer som använder AI vidtar åtgärder för att stödja personalens AI-kunnighet. Det tas upp i pass 5.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <div class="sechead"><h2>1.2 Sex vägledande principer</h2><button class="say" data-say="#t12">▶ Läs upp</button></div>
+    <div id="t12">
+      <p>Principerna är inte påhittade regler. Var och en är härledd ur en delkompetens i 4D-ramverket eller ur kurserna.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Princip</th><th>Innebörd</th><th>Bygger på</th></tr></thead>
+        <tbody>
+          <tr><td>1 Human accountability</td><td>En människa äger alltid resultatet. AI assisterar, den skriver aldrig under.</td><td>Deployment diligence</td></tr>
+          <tr><td>2 Purpose before tool</td><td>Börja i verksamhetsproblemet och avgör sedan om AI tillför värde.</td><td>Problem awareness</td></tr>
+          <tr><td>3 Verify, don't trust</td><td>Allt är ett utkast tills det har kontrollerats mot kriterierna.</td><td>Product discernment</td></tr>
+          <tr><td>4 Transparency</td><td>Var öppen med var och hur AI har använts, internt och mot kunder.</td><td>Transparency diligence</td></tr>
+          <tr><td>5 Protect data and people</td><td>Konfidentiell data, personuppgifter och kunddata bara i godkända verktyg och på godkända sätt.</td><td>Creation diligence</td></tr>
+          <tr><td>6 Keep learning</td><td>Fånga det som fungerar, dela det och höj ribban när modellerna blir bättre.</td><td>AI Capabilities and Limitations</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>1.3 Hur vi kom hit</h2><button class="say" data-say="#t13">▶ Läs upp</button></div>
+      <div id="t13">
+        <p>Tre pelare gjorde generativ AI möjlig: <b>algoritmer</b> (neurala nätverk och transformer-arkitekturen från 2017), <b>data</b> (artiklar, webbplatser, böcker, kod) och <b>beräkningskraft</b> (GPU:er, TPU:er och stora datorkluster).</p>
+        <p><b>Skalningslagar</b> beskriver iakttagelsen att mer beräkningskraft och data pålitligt har gett mer kapabla modeller. Ibland dyker helt nya förmågor upp vid vissa storlekar utan att någon tränat in dem, så kallade <b>emergenta förmågor</b>: att lära sig en uppgift av några få exempel i prompten, att resonera i steg, att föra över kunskap mellan språk.</p>
+        <p>Nya förmågor kan vara bräckliga, till exempel aritmetik, och forskare är oense om hur plötsliga hoppen egentligen är. Slutsatsen för oss: <b>testa om när modellerna byts</b>, och verifiera en ny förmåga innan du förlitar dig på den.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>1.4 Fyra egenskaper</h2><button class="say" data-say="#t14">▶ Läs upp</button></div>
+      <div id="t14">
+        <p>Kursen AI Capabilities and Limitations förklarar det mesta av vad AI gör bra och dåligt med fyra egenskaper. Gränserna flyttas när modellerna blir bättre. Egenskaperna består.</p>
+        <ul>
+          <li><b>Next token prediction:</b> modellen skriver genom att förutsäga den mest sannolika fortsättningen. Därför blir texten flytande, men flytande är inte samma sak som korrekt. Åtgärd: verifiera detaljer, be om källor och osäkerhet.</li>
+          <li><b>Knowledge:</b> det modellen lärt sig av träningsdata, med ojämn täckning, ärvd bias och en knowledge cutoff. Åtgärd: webbsökning, research, connectors, egna dokument.</li>
+          <li><b>Working memory:</b> context window är begränsat, detaljer begravda i långt material tappas, och det finns inget minne mellan chattar som standard. Åtgärd: lägg viktigt material först, dela upp, använd projekt.</li>
+          <li><b>Steerability:</b> modellen glider i långa uppgifter, följer bokstaven före andan, räknar bräckligt och håller gärna med dig. Åtgärd: upprepa målet, lägg in kontrollpunkter, låt kod räkna, be om mothugg.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>1.5 När egenskaperna krockar</h2><button class="say" data-say="#t15">▶ Läs upp</button></div>
+      <div id="t15">
+        <p>De flesta verkliga fel är två egenskaper som samverkar. Sätt namn på mönstret, så följer åtgärden.</p>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>Det du ser</th><th>Varför</th><th>Riktad åtgärd</th></tr></thead>
+        <tbody>
+          <tr><td>Påhittade källor, säkra men felaktiga detaljer</td><td>Next token prediction × Knowledge: en trovärdig fortsättning fyller en lucka</td><td>Verifiera mot externa källor; förankra i dokument eller sökning</td></tr>
+          <tr><td>Glidning i långa samtal</td><td>Working memory × Steerability: tidiga instruktioner bleknar</td><td>Upprepa målet eller börja om med en sammanfattning</td></tr>
+          <tr><td>Säkert men felaktigt räknat</td><td>Siffror förutsägs som text</td><td>Låt code execution eller ett kalkylark räkna</td></tr>
+          <tr><td>Håller med om en felaktig premiss</td><td>Tränad att vara hjälpsam (sycophancy)</td><td>Be den ifrågasätta dig och argumentera för motsatt sida</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="sechead"><h2>1.6 Capability spectrum</h2><button class="say" data-say="#t16">▶ Läs upp</button></div>
+      <div id="t16">
+        <p>Verktyget högst upp gör egenskaperna till vardagsbeslut. Tre zoner, tre hanteringsregler:</p>
+        <ul>
+          <li><b>AI är stark</b> – sammanfatta, formatera om, översätta, första utkast, klassificera i volym, förklara väldokumenterade begrepp. <i>Använd – kontrollera som vanligt.</i></li>
+          <li><b>AI hjälper, en människa verifierar</b> – analyser och rapporter, researchsyntes med källor, beräkningar som körs som kod, kommunikation mot kund. <i>Förankra, sedan kontrollera.</i></li>
+          <li><b>AI är svag, en människa äger det</b> – fakta efter cutoff utan sökning, exakt aritmetik i löptext, nischad intern kunskap, juridiska, etiska eller personliga beslut. <i>Tillför underlaget, eller behåll hos människan.</i></li>
+        </ul>
+        <p>Lägg märke till skillnaden mellan två skäl att hamna i högerzonen. Saknad kunskap kan du åtgärda genom att tillföra underlag. <b>Ansvar</b> kan du inte åtgärda med någon funktion: AI kan förbereda ett beslut, men inte fatta det.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>1.7 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs verktyget högst upp in.</p>
+    <div class="cards" id="exps1"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget arbete</h2>
+    <div class="task">
+      <p>Övning 1, Hitta hallucinationen (10 min):</p>
+      <ol>
+        <li>Stäng av webbsökning och be ditt AI-verktyg: ”Lista fem vetenskapligt granskade källor om [ett nischat ämne inom ditt område], med författare, år och tidskrift.”</li>
+        <li>Kontrollera varje källa i en biblioteksdatabas eller sökmotor. Finns den, och stämmer författare, år och tidskrift?</li>
+        <li>Fråga igen med webbsökning eller ett bifogat dokument påslaget. Jämför listorna.</li>
+        <li>Vilken egenskap, eller kombination av egenskaper, förklarar det du såg? Vad behöver fortfarande kontrolleras med grounding?</li>
+        <li>Lägg till tre uppgifter från ditt eget jobb och placera dem på capability spectrum. Skriv hanteringsregeln för var och en.</li>
+      </ol>
+      <p class="note">Räkna med en till tre källor som är påhittade eller har fel detaljer. Om alla fem stämmer, välj ett smalare ämne: poängen är mönstret.</p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz1"></div>
+    <div class="done"><button class="pri" id="done1">Markera modulen som klar</button><span class="note" id="score1"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 2 ================= -->
+<section class="view" id="v-modul-2">
+  <div class="band"><div class="wrap">
+    <h1>Modul 2: Delegation</h1>
+    <p class="lead">Delegation är att sätta mål och avgöra om, när och hur AI ska användas. Verktyget är en delegation mapping av ett flöde för utlägg och kvitton. Bedöm varje steg på tre frågor, så avgörs vem som gör det. Ändra bedömningarna och se vad som händer.</p>
+    <div class="panel">
+      <div class="steps" id="dmap"></div>
+      <div class="row" style="margin-top:12px"><select id="dPre"><option value="0">Utgångsläge</option><option value="1">Halo delegation</option><option value="2">Granskning som aldrig bemannas</option></select><button id="dReset">Återställ</button></div>
+      <div class="stats">
+        <div class="stat"><b id="dA" class="cF">–</b><span>Automatisera (AI)</span></div>
+        <div class="stat"><b id="dT" class="cS">–</b><span>Tillsammans</span></div>
+        <div class="stat"><b id="dM" class="cU">–</b><span>Stannar hos människan</span></div>
+      </div>
+      <p id="dMsg" class="okmsg"></p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>2.1 Fyra kompetenser</h2><button class="say" data-say="#t21">▶ Läs upp</button></div>
+      <div id="t21">
+        <p>AI Fluency Framework beskriver fyra mänskliga kompetenser:</p>
+        <ul>
+          <li><b>Delegation</b>, före arbetet: att sätta mål och avgöra om, när och hur AI ska användas.</li>
+          <li><b>Description</b>, när arbetet sätts upp: att beskriva mål på ett sätt som ger användbara beteenden och resultat.</li>
+          <li><b>Discernment</b>, under och efter: att korrekt bedöma hur användbara resultaten och beteendena är.</li>
+          <li><b>Diligence</b>, genom hela arbetet: att ta ansvar för vad vi gör med AI och hur.</li>
+        </ul>
+        <p>De fyra D:na är inte steg i ordning. Delegation och Diligence ramar in arbetet (den yttre loopen). Description och Discernment upprepas inuti (den inre loopen) – det är pass 3 och 4.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>2.2 Tre lägen</h2><button class="say" data-say="#t22">▶ Läs upp</button></div>
+      <div id="t22">
+        <p>Delegation börjar med att välja läge. Varje läge flyttar vad du måste kontrollera.</p>
+        <ul>
+          <li><b>Automation:</b> AI utför specifika uppgifter utifrån specifika instruktioner. Repetitivt, väldefinierat arbete. Störst behov av att verifiera produkten.</li>
+          <li><b>Augmentation:</b> människa och AI samarbetar som tankepartner. Du styr, AI vidgar. Det vanligaste och ofta mest värdefulla läget.</li>
+          <li><b>Agency:</b> människor konfigurerar AI att arbeta självständigt för deras räkning, även mot andra. Du sätter beteende, gränser och eskalering. Störst behov av diligence och uppföljning.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>2.3 Kompletterande styrkor</h2><button class="say" data-say="#t23">▶ Läs upp</button></div>
+      <div id="t23">
+        <p>Människor bidrar med kritiskt tänkande, omdöme, kreativitet och etisk tillsyn. AI bidrar med snabbhet, skala, mönsterigenkänning och bearbetningsförmåga. Consid lägger till en femte mänsklig styrka: <b>accountability</b>, att stå till svars för utfallet.</p>
+        <p>Delegation kombinerar dem: AI för volym och fart, människor för omdöme och ansvar. AI kan producera något som ser kreativt eller väl avvägt ut. Att bedöma det stannar hos människan.</p>
+        <p>Målet är inte att automatisera allt, utan det mest effektiva partnerskapet mellan människa och AI. Det kräver din domänkunskap och en förståelse för AI.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>2.4 Delegation i detalj</h2><button class="say" data-say="#t24">▶ Läs upp</button></div>
+      <div id="t24">
+        <p>Tre delkompetenser: <b>problem awareness</b> (förstå målet och arbetets natur innan AI kommer in), <b>platform awareness</b> (vad de tillgängliga systemen kan och inte kan, och vilken data de får se) och <b>task delegation</b> (fördela arbetet utifrån var och ens styrkor).</p>
+        <p>Fråga dig själv:</p>
+        <ul>
+          <li>Vilket resultat behöver jag egentligen, och vem ska använda det?</li>
+          <li>Vilka delar är rutin, och vilka kräver expertis eller sammanhang som bara jag har?</li>
+          <li>Är verktyget godkänt för den här datan och det här syftet?</li>
+          <li>Vad skulle ett felaktigt svar kosta, och hur skulle jag märka det?</li>
+          <li>Kan jag beskriva hur ett bra resultat ser ut?</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>2.5 Delegation mapping</h2><button class="say" data-say="#t25">▶ Läs upp</button></div>
+      <div id="t25">
+        <p>Metoden kommer från modul 4 i förberedelsekursen för Claude Certified Associate – Foundations (CCA). Kartlägg arbetet innan du gör om det, och bedöm varje steg för sig:</p>
+        <ul>
+          <li><b>Reversibility:</b> kan steget göras ogjort om AI gör fel?</li>
+          <li><b>Stakes:</b> vad kostar ett fel i det här steget?</li>
+          <li><b>Accountability:</b> vem ansvarar för resultatet? Ansvar kan inte delegeras.</li>
+        </ul>
+        <p>Utfallet blir ett av tre: <span class="cF">automatisera</span> (till exempel att extrahera belopp och datum från kvitton), <span class="cS">tillsammans</span> (AI skriver utkast till undantagsbeslutet, ekonomichefen granskar) eller <span class="cU">stannar hos människan</span> (slutgodkännandet som frigör betalningen). Varje steg som görs tillsammans behöver en granskningspunkt med en namngiven granskare.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>2.6 Tre fällor – och en ärlig mening</h2><button class="say" data-say="#t26">▶ Läs upp</button></div>
+      <div id="t26">
+        <ul>
+          <li><b>Halo delegation:</b> ett steg lämnas till AI för att det förra gick bra.</li>
+          <li><b>Granskningen bemannas aldrig:</b> ”tillsammans” blir i praktiken ”automatiserat”.</li>
+          <li><b>Kartlägga verktyget, inte arbetet:</b> kartlägg stegen först, sedan funktionerna.</li>
+        </ul>
+        <p>Beskriv sedan resultatet korrekt. Överdrivet: <i>”Vår AI granskar avtal automatiskt.”</i> Korrekt: <i>”Claude gör utkastet till ändringarna; vår jurist godkänner varje ändring. Granskningstiden har ungefär halverats.”</i></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>2.7 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs kartläggningen högst upp in.</p>
+    <div class="cards" id="exps2"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget arbete</h2>
+    <div class="task">
+      <p>Övning 3, Kartlägg ett eget arbetsflöde (20 min). Välj ett återkommande flöde med fem till sju steg, till exempel månadsrapportering, uppstart av en kund eller förberedelse av ett anbud.</p>
+      <ol>
+        <li>Skriv upp stegen och bedöm varje steg på reversibility, stakes och accountability.</li>
+        <li>Bestäm per steg: automatisera, tillsammans eller stannar hos människan, och välj läge.</li>
+        <li>Markera var en granskningspunkt behövs och vem som bemannar den.</li>
+        <li>Skriv en ärlig mening: ”AI gör utkastet till …, [roll] godkänner …”. Kunde du visa den för en kund?</li>
+        <li>Föll du i någon av de tre fällorna?</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz2"></div>
+    <div class="done"><button class="pri" id="done2">Markera modulen som klar</button><span class="note" id="score2"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 3 ================= -->
+<section class="view" id="v-modul-3">
+  <div class="band"><div class="wrap">
+    <h1>Modul 3: Description</h1>
+    <p class="lead">Description är att beskriva mål på ett sätt som ger användbara resultat. Promptbyggaren utgår från den vaga prompten ”Skriv något om vårt nya projekt till styrgruppen” och det påhittade fallet Nordvik Bygg. Lägg till komponenterna en i taget och se vad AI inte längre behöver gissa.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="prompt" id="pOut"></div>
+        <div class="bars" id="pBars" style="margin-top:12px"></div>
+      </div>
+      <div class="panel">
+        <h3>Komponenter</h3>
+        <label class="tg"><input type="checkbox" data-pc="role"> Role</label>
+        <label class="tg"><input type="checkbox" data-pc="context"> Context</label>
+        <label class="tg"><input type="checkbox" data-pc="task" checked> Task</label>
+        <label class="tg"><input type="checkbox" data-pc="constraints"> Constraints</label>
+        <label class="tg"><input type="checkbox" data-pc="format"> Output format</label>
+        <label class="tg"><input type="checkbox" data-pc="flag"> Be den flagga osäkerheter</label>
+        <div class="row" style="margin-top:8px"><button id="pReset">Återställ</button><button id="pAll">Alla fem</button></div>
+        <div class="stats"><div class="stat"><b id="pN">–</b><span>Komponenter</span></div><div class="stat"><b id="pG">–</b><span>Saker AI måste gissa</span></div></div>
+        <p id="pMsg" class="warn"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>3.1 Description i detalj</h2><button class="say" data-say="#t31">▶ Läs upp</button></div>
+      <div id="t31">
+        <p>Tre delkompetenser:</p>
+        <ul>
+          <li><b>Product description:</b> definiera resultatet – syfte, mottagare, format, längd och stil.</li>
+          <li><b>Process description:</b> definiera hur AI ska angripa uppgiften – steg, källor, resonemang, exempel.</li>
+          <li><b>Performance description:</b> definiera hur AI ska bete sig i interaktionen – kortfattad eller utförlig, stöttande eller utmanande.</li>
+        </ul>
+        <p>Brief:a AI som du skulle brief:a en skicklig konsult som aldrig har träffat din kund. Har jag gett det sammanhang en ny kollega skulle behöva? Är format och framgångskriterier uttalade? Har jag sagt vad som ska undvikas? Har jag bett den flagga osäkerheter och antaganden?</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>3.2 Promptens anatomi</h2><button class="say" data-say="#t32">▶ Läs upp</button></div>
+      <div id="t32">
+        <p>Enligt modul 2 i CCA-kursen bär fem komponenter nästan all vikt: <b>role</b> (expertis och perspektiv), <b>context</b> (bakgrund och mottagare som AI inte kan gissa), <b>task</b> (ett precist verb: sammanfatta, jämför, granska), <b>constraints</b> (vad som ska med och vad som ska lämnas utanför) och <b>output format</b> (form och längd).</p>
+        <p>Uppgiftstypen avgör vad du stramar åt. Analys: kriterier och avgränsning. Research: fråga, källor och citat. Utkast: mottagare, ton och format. Idégenerering: bara mål och ramar.</p>
+        <p>Komplex fråga? Bryt ned den: ta fram kriterier → poängsätt alternativen → lyft avvägningar → rekommendera. Varje steg får full uppmärksamhet, och resonemanget blir synligt.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>3.3 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs promptbyggaren in.</p>
+    <div class="cards" id="exps3"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>3.4 Från användarens röst till AI-instruktion</h2><button class="say" data-say="#t34">▶ Läs upp</button></div>
+      <div id="t34">
+        <p>Kursen AI Fluency for Builders beskriver fyra steg som gör ett behov mer precist:</p>
+        <ol>
+          <li><b>User voice:</b> vad en verklig människa faktiskt säger, med ton och outtalat sammanhang. Använd empati för att hitta det verkliga behovet.</li>
+          <li><b>Product requirement:</b> behovet avgränsat till mätbara kriterier.</li>
+          <li><b>Technical spec:</b> vad som ska byggas och hur, med antaganden, kantfall och felhantering.</li>
+          <li><b>AI instruction:</b> specifika instruktioner i sitt sammanhang, med tester och kontrollpunkter som AI måste klara.</li>
+        </ol>
+        <p>AI-instruktionen blir aldrig bättre än stegen före den. Det är kärnan i kravanalys.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>3.5 Spåra felet bakåt</h2><button class="say" data-say="#t35">▶ Läs upp</button></div>
+      <div id="t35">
+        <p>När resultatet missar, skriv inte bara om prompten. Gå bakåt i kedjan:</p>
+        <ul>
+          <li><b>Förståelse:</b> byggt som beställt, men inte det användarna behöver.</li>
+          <li><b>Krav:</b> behovet är rätt, men kriterierna är vaga eller går inte att mäta.</li>
+          <li><b>Spec:</b> fungerar i princip, men fel teknik, kantfall eller felhantering.</li>
+          <li><b>Prompt:</b> specen är rätt, men AI missade eller misstolkade delar av den.</li>
+        </ul>
+        <p>Två frågor vid demon: <i>Gick testet igenom?</i> visar att bygget motsvarar specen. <i>Är användaren nöjd?</i> visar att specen motsvarar behovet. Går testet igenom men användaren är missnöjd, sitter felet längre bak.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>3.6 Var sitter felet?</h2>
+    <p>Fyra fall från övning 5. Gissa var i kedjan felet sitter.</p>
+    <div class="cards" id="exps3b" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>3.7 Description–Discernment-loopen</h2><button class="say" data-say="#t37">▶ Läs upp</button></div>
+      <div id="t37">
+        <p>Det mesta av kvaliteten skapas i loopen, inte i den första prompten: <b>beskriv</b> → <b>generera</b> → <b>bedöm</b> produkt, process och prestation → <b>förfina</b> och kör igen.</p>
+        <p>Gå tillbaka när svaret besvarar en annan fråga än din, när stil, längd eller nivå är fel, när fakta eller resonemang inte håller vid kontroll, eller när du inser att själva målet behöver skärpas. Det sista är ett tecken på god discernment, inte ett misslyckande.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Ditt eget arbete</h2>
+      <div class="task">
+        <p>Övning 4 och 9 (35 min):</p>
+        <ol>
+          <li>Kör den vaga prompten om Projekt Nova som den är. Kör sedan din omskrivna prompt med alla fem komponenterna i ett nytt samtal. Jämför svaren mot correct, relevant, ethical, effective och efficient (1–5).</li>
+          <li>Välj en kort, verklig skrivuppgift med grön data, till exempel en inbjudan till en workshop. Gör tre varv i loopen och notera för varje varv vad du ändrade och vad som blev bättre.</li>
+          <li>Ändrade du prompten eller målet? Vad borde ligga i fasta instruktioner nästa gång?</li>
+        </ol>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz3"></div>
+    <div class="done"><button class="pri" id="done3">Markera modulen som klar</button><span class="note" id="score3"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 4 ================= -->
+<section class="view" id="v-modul-4">
+  <div class="band"><div class="wrap">
+    <h1>Modul 4: Discernment</h1>
+    <p class="lead">Discernment är att korrekt bedöma hur användbart ett resultat är. Här är ett AI-svar med sex inplanterade problem. Läs uppdraget och källan, och klicka sedan på varje del av svaret som inte håller. Ge till sist ett utfall.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="src"><b>Uppdrag.</b> Sammanfatta Nordvik Byggs tredje kvartal för styrelsen på högst 120 ord. Ta med intäkter, marginalutveckling och orderstock. Notera risker. Neutral ton. Använd inga siffror som inte finns i källan.</div>
+        <div class="answer" id="ans"></div>
+      </div>
+      <div class="panel">
+        <div class="src"><b>Källa – Nordvik Bygg AB, Q3 2026 (påhittat)</b>
+          <ul><li>Intäkter Q3 2026: 48,2 mkr (Q3 2025: 44,6 mkr)</li><li>Bruttomarginal: 21,4 % (Q3 2025: 22,9 %)</li><li>Orderstock 30 sept: 112 mkr</li><li>Anställda: 214</li><li>Nytt kontor i Gävle öppnat 1 september</li><li>Kundnöjdhet (NPS): 41 (Q3 2025: 38)</li><li>Risk: högre materialpriser väntas under Q4</li></ul></div>
+        <div class="stats"><div class="stat"><b id="aF">0</b><span>Markerade</span></div><div class="stat"><b id="aR">–</b><span>Rätt av 6</span></div></div>
+        <div class="row"><button class="pri" id="aShow">Visa facit</button><button id="aReset">Börja om</button></div>
+        <p style="margin:12px 0 4px;font-weight:600">Utfall</p>
+        <div class="seg" id="aOut"><button data-o="0">Klart att använda</button><button data-o="1">Behöver revideras</button><button data-o="2">Mänskligt övertagande</button></div>
+        <p id="aMsg" class="okmsg" style="margin-top:10px">Klicka på det du ifrågasätter. Klicka igen för att ta bort markeringen.</p>
+        <p id="aOutMsg" class="okmsg" style="margin-top:10px;display:none"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>4.1 Discernment i detalj</h2><button class="say" data-say="#t41">▶ Läs upp</button></div>
+      <div id="t41">
+        <ul>
+          <li><b>Product discernment:</b> är resultatet korrekt, relevant, komplett och ändamålsenligt?</li>
+          <li><b>Process discernment:</b> hur kom det dit? Leta efter logiska fel, ouppmärksamhet och dolda antaganden.</li>
+          <li><b>Performance discernment:</b> motsvarade stil och omfattning det du bad om?</li>
+        </ul>
+        <p>Fråga dig: Vad kan jag verifiera, och har jag gjort det? Vad skulle en expert ifrågasätta? Var är den säker men utan stöd? Svarar den på min fråga, eller på en enklare fråga i närheten?</p>
+        <p><b>Granska hårdast det som läser bra och låter säkert.</b> Det är där subtila fel gömmer sig.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>4.2 Tre referenser, tre utfall</h2><button class="say" data-say="#t42">▶ Läs upp</button></div>
+      <div id="t42">
+        <p>Utvärdering enligt modul 3 i CCA-kursen är inte en känsla av att något ser bra ut. Gör samma kontroll varje gång, mot tre referenser:</p>
+        <ul>
+          <li><b>Krav:</b> täcker det allt jag bad om, inte bara de enkla delarna?</li>
+          <li><b>Källmaterial:</b> går specifika påståenden att spåra till dokumenten?</li>
+          <li><b>Professionell standard:</b> skulle det hålla i min bransch?</li>
+        </ul>
+        <p>Ge sedan ett av tre utfall: <b>klart att använda</b>, <b>behöver revideras</b> (en specifik lucka – notera och iterera) eller <b>kräver mänskligt övertagande</b>.</p>
+        <p>Varningssignaler: trovärdigt men utan stöd, påhittade detaljer, säker ton, inre motsägelser och <b>framing bias</b> – svaret lutar åt det din prompt antyder.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>4.3 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så visas felet i svaret högst upp.</p>
+    <div class="cards" id="exps4"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>4.4 Gör svaret kontrollerbart</h2><button class="say" data-say="#t44">▶ Läs upp</button></div>
+      <div id="t44">
+        <p>Sex fraser du kan klistra in:</p>
+        <ol>
+          <li><b>Tillåt ”jag vet inte”:</b> ”Om dokumenten inte ger stöd för ett svar, säg det i stället för att uppskatta.”</li>
+          <li><b>Begränsa till källorna:</b> ”Svara bara utifrån det bifogade avtalet; lista vad det inte täcker.”</li>
+          <li><b>Spårbara citat:</b> ”Ange dokument och avsnitt för varje påstående.”</li>
+          <li><b>Citera först:</b> ”Ta fram de stödjande avsnitten innan du drar några slutsatser.”</li>
+          <li><b>Best-of-N:</b> kör samma fråga igen; där körningarna skiljer sig tittar en människa.</li>
+          <li><b>Validera externt:</b> kontrollera viktiga påståenden mot en auktoritativ källa, inte mot ett annat AI-svar.</li>
+        </ol>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>4.5 Fem linser för det AI bygger</h2><button class="say" data-say="#t45">▶ Läs upp</button></div>
+      <div id="t45">
+        <p>För kod och lösningar ger AI Fluency for Builders fem linser: <b>functional integrity</b> (fungerar det, i alla testfall?), <b>production readiness</b> (håller det i verklig användning?), <b>problem fit</b> (löser det det verkliga problemet?), <b>experience quality</b> (är det tydligt och tillgängligt? AI har ingen smak, den upprepar mönster) och <b>responsible impact</b> (bias, integritet, oavsiktliga följder).</p>
+        <p>Konkret: enhets-, integrations-, regressions- och end-to-end-tester. Be AI testa sina egna resultat. Fråga: ”Vilka antaganden om produktionsmiljön gör koden?” Bygg in skyddsräcken och be AI namnge sina bias.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget arbete</h2>
+    <div class="task">
+      <p>Övning 7, Gör svaret kontrollerbart (15 min). Använd uppdraget och källan ovan.</p>
+      <ol>
+        <li>Skriv en prompt som använder minst fyra av de sex fraserna i 4.4.</li>
+        <li>Kör den tre gånger i nya samtal. Jämför siffrorna i de tre svaren.</li>
+        <li>Välj en siffra och kontrollera den själv mot källan.</li>
+        <li>Vilka av de sex felen förhindrade eller avslöjade din prompt? Vilka kräver fortfarande en mänsklig läsare?</li>
+      </ol>
+      <p class="note">Facit: begränsning till källan stoppar det påhittade rörelseresultatet. Citat före varje siffra avslöjar fel tillväxt och fel ort. Uppdragets punkter som rubriker fångar den saknade orderstocken. Ton, vinkling och marginalens riktning kräver fortfarande en människa.</p>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz4"></div>
+    <div class="done"><button class="pri" id="done4">Markera modulen som klar</button><span class="note" id="score4"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 5 ================= -->
+<section class="view" id="v-modul-5">
+  <div class="band"><div class="wrap">
+    <h1>Modul 5: Diligence och governance</h1>
+    <p class="lead">Diligence är att ta ansvar för vad vi gör med AI och hur. De två styrningsmoment alla gör dagligen är att klassa data före uppladdning och att bedöma användningsfallet innan man börjar. Klassa exemplen och se bedömningen.</p>
+    <div class="grid2e">
+      <div class="panel">
+        <h3>Tio dataexempel</h3>
+        <div class="items" id="gData"></div>
+      </div>
+      <div class="panel">
+        <h3>Fem användningsfall</h3>
+        <div class="items" id="gCase"></div>
+        <div class="stats"><div class="stat"><b id="gS">–</b><span>Rätt av 15</span></div></div>
+        <div class="row"><button id="gReset">Börja om</button></div>
+        <p class="okmsg" style="margin-top:10px">Regel: vid tveksamhet, klassa uppåt, inte nedåt.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>5.1 Diligence i detalj</h2><button class="say" data-say="#t51">▶ Läs upp</button></div>
+      <div id="t51">
+        <ul>
+          <li><b>Creation diligence:</b> var genomtänkt i valet av AI-system och hur du arbetar med dem – data, immateriella rättigheter, integritet, policy.</li>
+          <li><b>Transparency diligence:</b> var ärlig om AI:s roll mot alla som behöver veta.</li>
+          <li><b>Deployment diligence:</b> ta ansvar för att verifiera och stå för de resultat du använder eller delar.</li>
+        </ul>
+        <p>Fråga dig: Skulle jag vara bekväm om kunden såg exakt hur det här togs fram? Finns det data här som inte borde lämna organisationen? Vem ansvarar om det är fel, och vet de om det? Har jag dokumenterat var AI har bidragit?</p>
+        <p><b>Ansvaret flyttar inte över till verktyget.</b> Det stannar hos den som använder det.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>5.2 Fyra styrningsmoment</h2><button class="say" data-say="#t52">▶ Läs upp</button></div>
+      <div id="t52">
+        <p>Från modul 6 i CCA-kursen. En policy som bara följs när någon tittar är ingen styrning.</p>
+        <ul>
+          <li><b>Bedöm användningsfallet:</b> reversibility, konsekvens av fel, behov av mänsklig kreativitet eller empati, ansvar → helt lämpligt, lämpligt med mänsklig granskning, eller olämpligt.</li>
+          <li><b>Klassa data före uppladdning:</b> <span class="cS">grönt</span> = publicerat, anonymiserat eller aggregerat; gult = endast internt, namn eller kontaktuppgifter, ej offentliggjorda affärer; <span class="cU">rött</span> = reglerad data, inloggningsuppgifter och hemligheter, tredje parts konfidentiella uppgifter.</li>
+          <li><b>Granska Skills innan de aktiveras:</b> källa (vem publicerade den?), räckvidd (vad kommer den åt?), lämplighet (mer förmåga än jobbet kräver?) → aktivera, eskalera eller avböj.</li>
+          <li><b>Känn till funktionernas kontroller:</b> kodsandlådan, incognito (utanför historik och Memory, men lagring och exporter gäller), minneskontroller på organisationsnivå.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>5.3 När granskning är obligatorisk</h2><button class="say" data-say="#t53">▶ Läs upp</button></div>
+      <div id="t53">
+        <p>Bestäm trösklarna i förväg. Eskalering sker enligt policy, inte i stunden. Mänsklig granskning är obligatorisk när:</p>
+        <ul>
+          <li><b>insatserna</b> är höga – ett fel kostar mycket,</li>
+          <li><b>steget inte kan göras ogjort</b> – en skickad leverans, en inlämnad rapport,</li>
+          <li><b>mottagaren</b> är kunder, ledning eller tillsynsmyndigheter,</li>
+          <li><b>en regel, ett avtal eller en lag</b> styr innehållet.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>5.4 EU:s AI Act – vad gäller, och när</h2><button class="say" data-say="#t54">▶ Läs upp</button></div>
+      <div id="t54">
+        <p>Läget efter Digital Omnibus, förordning (EU) 2026/1744, för en organisation som <b>använder</b> AI (deployer):</p>
+        <div class="tbl"><table><tbody>
+          <tr><td class="n">2 feb 2025</td><td>Förbjudna metoder förbjuds. Art. 4 om AI-kunnighet börjar gälla.</td></tr>
+          <tr><td class="n">2 aug 2025</td><td>Skyldigheter för leverantörer av AI-modeller för allmänna ändamål.</td></tr>
+          <tr><td class="n">27 jul 2026</td><td>Digital Omnibus träder i kraft. Art. 4 blir en skyldighet att stödja AI-kunnighet – en insatsplikt, ingen krävd nivå. Spara underlag.</td></tr>
+          <tr><td class="n">2 aug 2026</td><td>Art. 50 om transparens gäller. Nationell tillsyn av art. 4 börjar.</td></tr>
+          <tr><td class="n">2 dec 2027</td><td>Högriskanvändning i bilaga III, till exempel rekrytering, kredit och utbildning.</td></tr>
+          <tr><td class="n">2 aug 2028</td><td>Högrisk-AI i reglerade produkter, bilaga I.</td></tr>
+        </tbody></table></div>
+        <p class="note">Ingen juridisk rådgivning. Kontrollera den konsoliderade texten på EUR-Lex innan du förlitar dig på datumen. GDPR styr fortfarande personuppgifter i promptar, uppladdningar och connectors.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>5.5 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så visas bedömningen i verktyget högst upp.</p>
+    <div class="cards" id="exps5"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>5.6 Etiken bakom principerna</h2><button class="say" data-say="#t56">▶ Läs upp</button></div>
+      <div id="t56">
+        <p>EU:s expertgrupp för AI (AI HLEG) formulerade 2019 sju krav på tillförlitlig AI. Kursens principer svarar mot dem:</p>
+        <ul>
+          <li>Mänskligt agentskap och tillsyn, accountability → 1 Human accountability</li>
+          <li>Teknisk robusthet och säkerhet → 3 Verify, don't trust</li>
+          <li>Integritet och dataförvaltning; mångfald, icke-diskriminering och rättvisa → 5 Protect data and people</li>
+          <li>Transparens → 4 Transparency</li>
+          <li>Samhällets och miljöns välbefinnande → 2 Purpose before tool</li>
+        </ul>
+        <p>Princip 6, Keep learning, saknar direkt motsvarighet. Det är så vi håller de andra levande när modellerna förändras.</p>
+      </div>
+    </div>
+    <div>
+      <h2>Ditt eget arbete</h2>
+      <div class="task">
+        <ol>
+          <li>Ta reda på vilka AI-verktyg som är godkända i din organisation och för vilka dataklasser.</li>
+          <li>Gå igenom ditt flöde från pass 2. Vilken data rör varje steg, och vilken färg har den?</li>
+          <li>Bedöm flödet som användningsfall: helt lämpligt, lämpligt med granskning eller olämpligt? Vem måste godkänna?</li>
+          <li>Rör flödet något i AI Acts bilaga III, till exempel rekrytering eller kreditbedömning?</li>
+        </ol>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz5"></div>
+    <div class="done"><button class="pri" id="done5">Markera modulen som klar</button><span class="note" id="score5"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 6 ================= -->
+<section class="view" id="v-modul-6">
+  <div class="band"><div class="wrap">
+    <h1>Modul 6: Arbeta med AI-verktyg</h1>
+    <p class="lead">Kompetenserna är verktygsoberoende. Här blir de vardag, visat med Claude. Verktyget handlar om att konfigurera en gång: varje återkommande behov har en rätt plats. Placera behoven och se hur mycket du slipper skriva om varje vecka.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="items" id="cfg"></div>
+      </div>
+      <div class="panel">
+        <h3>Snabbtest</h3>
+        <div class="eq">regel       → fasta instruktioner
+referens    → kunskapsbas
+procedur    → Skill
+kontinuitet → projektavgränsat Memory
+siffra      → Code Execution
+nytt varje gång → prompten</div>
+        <div class="stats"><div class="stat"><b id="cfR">–</b><span>Rätt placerade av 8</span></div><div class="stat"><b id="cfW">–</b><span>Ord du slipper skriva per körning</span></div></div>
+        <div class="row"><button id="cfReset">Börja om</button></div>
+        <p class="note" style="margin-top:10px">Orden är en grov uppskattning för en veckorapport, för att visa poängen.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>6.1 Effektiva prompttekniker</h2><button class="say" data-say="#t61">▶ Läs upp</button></div>
+      <div id="t61">
+        <ol>
+          <li><b>Ge sammanhang:</b> vad du vill, varför, och den bakgrund en ny kollega skulle behöva.</li>
+          <li><b>Ange roll eller ton:</b> expertis, perspektiv och hur AI ska kommunicera.</li>
+          <li><b>Visa exempel:</b> few-shot – visa stil eller format i stället för att beskriva det.</li>
+          <li><b>Sätt ramar:</b> format, längd, struktur och vad som ska utelämnas.</li>
+          <li><b>Dela upp i steg:</b> led AI genom resonemang i flera steg.</li>
+          <li><b>Låt den tänka först:</b> ge utrymme att arbeta igenom problemet före svaret.</li>
+        </ol>
+        <p>Det hemliga vapnet: be AI själv hjälpa dig att förbättra prompten.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>6.2 Felsök, åtgärda en gång, mät</h2><button class="say" data-say="#t62">▶ Läs upp</button></div>
+      <div id="t62">
+        <p>Varje nedslående resultat är diagnostisk data. Enligt modul 7 i CCA-kursen finns fyra grundorsaker: för lite specificerat, för mycket kontext, fel funktion eller modell, och inaktuell konfiguration.</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Symtom</th><th>Trolig orsak</th><th>Åtgärd</th></tr></thead>
+          <tbody>
+            <tr><td>Generiskt</td><td>Tunt sammanhang</td><td>Lägg till bakgrunden AI inte kunde gissa</td></tr>
+            <tr><td>Svarade på fel fråga</td><td>Otydligt verb</td><td>Skärp instruktionen</td></tr>
+            <tr><td>Fel längd, ton eller form</td><td>Saknad ram</td><td>Lägg till den</td></tr>
+            <tr><td>Nära, men ett avsnitt missar</td><td>Delvis lucka</td><td>Iterera bara på det avsnittet</td></tr>
+          </tbody>
+        </table></div>
+        <p><b>Friktionssignaler:</b> upprepning → sparad kontext eller en fast instruktion; rättelser → en konfigurationsändring; variation → en gemensam Skill eller kunskapsbas.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>6.3 Verifieringsmetoder</h2><button class="say" data-say="#t63">▶ Läs upp</button></div>
+      <div id="t63">
+        <p>Verifiering är riktad. Välj metoden som matchar begränsningen du skyddar dig mot:</p>
+        <ul>
+          <li><b>Förankra i källor</b> → knowledge</li>
+          <li><b>Be om osäkerheter</b> och <b>kontrollera med en andra metod</b> → next token prediction</li>
+          <li><b>Låt kod räkna</b> och <b>be om mothugg</b> → steerability</li>
+          <li><b>Starta om långa sessioner</b> → working memory</li>
+        </ul>
+        <p><b>Sifferregeln:</b> varje siffra som ska användas eller rapporteras går via Code Execution. Prosa förutsäger rimliga siffror, kod räknar ut dem.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>6.4 Välj ingång och modell</h2><button class="say" data-say="#t64">▶ Läs upp</button></div>
+      <div id="t64">
+        <p>Matcha ingången mot hur länge arbetet lever (CCA modul 1):</p>
+        <ul>
+          <li><b>Chat:</b> engångsfrågor, snabba utkast och utforskande.</li>
+          <li><b>Project:</b> återkommande arbetsflöden med fasta instruktioner, kunskapsbas och egen samtalslista.</li>
+          <li><b>Artifact:</b> leveranser du förfinar och återanvänder – dokument, tabeller, kod.</li>
+          <li><b>Research:</b> djup syntes av aktuell information från flera källor.</li>
+        </ul>
+        <p>Och modellen mot uppgiften: <b>Haiku</b> för rutinmässig extrahering och klassificering i volym, <b>Sonnet</b> för det mesta professionella skrivandet och analysen, <b>Opus</b> för komplext omdöme med höga insatser.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>6.5 Kontext och minne</h2><button class="say" data-say="#t65">▶ Läs upp</button></div>
+      <div id="t65">
+        <p>Långa samtal försämras i det tysta. Tecken: AI slutar följa en instruktion den följde tidigare, svaren gäller bara det senaste utbytet, och träffsäkerheten sjunker. Tre åtgärder:</p>
+        <ul>
+          <li><b>Restart:</b> nytt samtal. Projektets instruktioner och kunskap följer med, tråden gör det inte.</li>
+          <li><b>Summarize:</b> be om beslut, pågående arbete och öppna frågor, och klistra in i ett nytt samtal.</li>
+          <li><b>Persist:</b> det varje framtida session behöver läggs i Memory eller de fasta instruktionerna.</li>
+        </ul>
+        <p>Städa minnet minst en gång i månaden. Projektavgränsat Memory håller kund A borta från kund B.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>6.6 Riktlinjer för professionell användning</h2><button class="say" data-say="#t66">▶ Läs upp</button></div>
+      <div id="t66">
+        <p><b>Gör:</b> använd godkända verktyg och kontrollera dataklassningen först · ge fullt sammanhang · behandla varje resultat som ett utkast · ha en människa i loopen för allt som rör kunder, avtal eller reglerade områden · notera var AI har bidragit · dela promptar, mönster och misslyckanden.</p>
+        <p><b>Undvik:</b> att klistra in känslig data i verktyg som inte är godkända · att ta flytande text för korrekt · att låta AI fatta beslut den inte kan stå till svars för (rekrytering, kredit, hälsa, juridik) · att presentera AI-material som expertråd utan expertgranskning · att lita på ett enda svar · att dölja AI-användning när någon rimligen vill veta.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>6.7 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet.</p>
+    <div class="cards" id="exps6"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>6.8 Tio regler inför certifieringen</h2><button class="say" data-say="#t68">▶ Läs upp</button></div>
+      <div id="t68">
+        <p>För dig som förbereder dig för Claude Certified Associate – Foundations. De flesta frågor prövar omdöme, inte detaljkunskap:</p>
+        <ol>
+          <li>Chat för engångsfrågor, Projects för återkommande arbete, Artifacts för leveranser, Research för syntes.</li>
+          <li>Haiku för volym, Sonnet för det mesta, Opus för komplext omdöme med höga insatser.</li>
+          <li>Varje siffra som ska användas räknas ut med Code Execution.</li>
+          <li>Generiskt → tunt sammanhang. Fel fråga → otydligt verb. Fel form → saknad ram.</li>
+          <li>Utvärdera mot krav, källor och professionell standard – aldrig mot hur flytande det låter.</li>
+          <li>Insatser, reversibility, mottagare och reglering gör mänsklig granskning obligatorisk.</li>
+          <li>Bedöm varje steg i flödet för sig – ansvar kan aldrig delegeras.</li>
+          <li>Regel → instruktioner. Referens → kunskapsbas. Procedur → Skill.</li>
+          <li>Klassa data före uppladdning; granska Skills utifrån källa, räckvidd och lämplighet.</li>
+          <li>En rättelse du gör varje vecka hör hemma i konfigurationen, inte i nästa veckas prompt.</li>
+        </ol>
+      </div>
+    </div>
+    <div>
+      <h2>Ditt eget arbete</h2>
+      <div class="task">
+        <p>Övning 10, Konfigurera en gång (25 min):</p>
+        <ol>
+          <li>Välj en återkommande uppgift, till exempel en veckovis statusrapport. Skapa ett Project eller motsvarande arbetsyta.</li>
+          <li>Skriv fasta instruktioner: mottagare, ton, format, längd och vad som ska flaggas. Lägg till en mall eller ordlista (bara grön data).</li>
+          <li>Testa med anteckningar från två olika veckor. Vad behöver du inte längre skriva?</li>
+          <li>Vad behövde fortfarande stå i prompten varje gång, och varför?</li>
+        </ol>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz6"></div>
+    <div class="done"><button class="pri" id="done6">Markera modulen som klar</button><span class="note" id="score6"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 7 ================= -->
+<section class="view" id="v-modul-7">
+  <div class="band"><div class="wrap">
+    <h1>Modul 7: Validering och verifiering</h1>
+    <p class="lead">Consids tillägg till kurserna: en professionell process som säkrar korrekt, relevant, etisk, effektiv och resurseffektiv användning. Riskklassen avgör kontrollnivån. Beskriv en leverans och se vilken granskning och vilket godkännande den kräver.</p>
+    <div class="grid2">
+      <div class="panel">
+        <div class="ctl"><label for="rD">Data</label><select id="rD" style="width:100%"><option value="0">Grön – offentlig eller anonymiserad</option><option value="1">Gul – intern, ej känslig</option><option value="2">Röd – personuppgifter, reglerad eller hemlig</option></select></div>
+        <div class="ctl"><label for="rP">Påverkan om det blir fel</label><select id="rP" style="width:100%"><option value="0">Liten – internt, lätt att ändra</option><option value="1">Begränsad – interna beslut, externt innehåll</option><option value="2">Stor – rättigheter, hälsa, ekonomi, säkerhet, större beslut</option></select></div>
+        <div class="ctl"><label for="rM">Mottagare</label><select id="rM" style="width:100%"><option value="0">Jag själv eller teamet</option><option value="1">Ledning eller kund</option><option value="2">Tillsynsmyndighet eller enskilda personer</option></select></div>
+        <div class="ctl"><label for="rR">Reglering</label><select id="rR" style="width:100%"><option value="0">Ingen särskild</option><option value="2">Avtal, lag eller branschregler styr innehållet</option></select></div>
+        <div class="row"><select id="rPre"><option value="0">Idégenerering</option><option value="1">Analys till kund</option><option value="2">Urval av arbetssökande</option></select><button id="rReset">Återställ</button></div>
+      </div>
+      <div class="panel">
+        <p class="note" style="margin:0">Riskklass</p>
+        <div class="risk" id="rK">–</div>
+        <p id="rEx" style="margin-top:6px"></p>
+        <div class="tbl"><table><tbody>
+          <tr><th>Kontroll</th><td id="rC"></td></tr>
+          <tr><th>Godkännande</th><td id="rG"></td></tr>
+          <tr><th>Avgjordes av</th><td id="rW"></td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>7.1 Processen i sex steg</h2><button class="say" data-say="#t71">▶ Läs upp</button></div>
+      <div id="t71">
+        <p>Gäller en enskild leverans, ett återkommande flöde eller ett nytt användningsfall. Varje steg motsvarar ett D.</p>
+        <ol>
+          <li><b>Rama in:</b> syfte, användare, framgångskriterier och vad ett fel skulle kosta. (Delegation)</li>
+          <li><b>Klassa risken:</b> datakänslighet, påverkan, mottagare och reglering → låg, medel eller hög.</li>
+          <li><b>Utforma användningen:</b> läge, verktyg, data, promptar och nivå av mänsklig granskning. (Description)</li>
+          <li><b>Genomför och verifiera:</b> kontrollera mot de fem kriterierna under tiden. (Discernment)</li>
+          <li><b>Granska och godkänn:</b> oberoende kontroll i proportion till risken; godkännande av ansvarig ägare. (Diligence)</li>
+          <li><b>Följ upp och lär:</b> utfall och incidenter; lärdomar tillbaka till promptar, Skills och utbildning.</li>
+        </ol>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>7.2 Fem kvalitetskriterier</h2><button class="say" data-say="#t72">▶ Läs upp</button></div>
+      <div class="tbl" id="t72"><table>
+        <thead><tr><th>Kriterium</th><th>Kontrollfråga</th><th>Så verifierar du</th></tr></thead>
+        <tbody>
+          <tr><td>Correct</td><td>Stämmer fakta, siffror, referenser och logik?</td><td>Källkontroll, omräkning i kod, kollegial granskning, testfall</td></tr>
+          <tr><td>Relevant</td><td>Svarar det på det verkliga behovet för mottagaren?</td><td>Jämför med inramning och framgångskriterier</td></tr>
+          <tr><td>Ethical</td><td>Rättvist, lagligt, öppet, respektfullt mot data?</td><td>Dataklassning, biasgranskning, policy- och juridisk checklista</td></tr>
+          <tr><td>Effective</td><td>Uppnår det avsett resultat?</td><td>Uppföljning efter användning</td></tr>
+          <tr><td>Efficient</td><td>Var det värt tiden, kostnaden och risken?</td><td>Tid och kostnad mot utgångsläget, verifieringen inräknad</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>7.3 Checklista för verifiering</h2>
+    <p>Tre tillfällen, tolv kontroller. Bocka av för den leverans du arbetar med. Markeringarna sparas i den här webbläsaren.</p>
+    <div class="ckl" id="ckl"></div>
+    <div class="stats" style="max-width:420px"><div class="stat"><b id="ckN">0 av 12</b><span>Kontroller gjorda</span></div></div>
+    <div class="row"><button id="ckReset">Rensa checklistan</button></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>7.4 Experiment</h2>
+    <p>Gissa först. Kör sedan experimentet, så ställs riskklassningen högst upp in.</p>
+    <div class="cards" id="exps7"></div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>7.5 Roller och styrning</h2><button class="say" data-say="#t75">▶ Läs upp</button></div>
+      <div id="t75">
+        <ul>
+          <li><b>Medarbetaren:</b> ramar in, delegerar, beskriver, verifierar och äger resultatet. Första kvalitetslinjen.</li>
+          <li><b>Granskare:</b> oberoende kontroll mot de fem kriterierna, på det djup riskklassen kräver.</li>
+          <li><b>Ansvarig ägare:</b> chef eller projektledare som godkänner medel- och högrisk och ansvarar för utfallet.</li>
+          <li><b>AI champion:</b> underhåller riktlinjer, promptbibliotek, Skills och utbildning; coachar team.</li>
+          <li><b>IT och säkerhet:</b> godkänner verktyg och connectors, styr dataflöden, hanterar incidenter.</li>
+          <li><b>Juridik och compliance:</b> dataskydd, immateriella rättigheter, branschregler, åtaganden mot kunder.</li>
+        </ul>
+        <p><b>Tumregel:</b> du kan delegera uppgiften till AI – aldrig ansvaret.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>7.6 Mät utvecklingen</h2><button class="say" data-say="#t76">▶ Läs upp</button></div>
+      <div id="t76">
+        <ul>
+          <li><b>Adoption:</b> andel medarbetare på nivå Practitioner eller högre. Samlas in med kurser och självskattning.</li>
+          <li><b>Quality:</b> fel som hittas vid granskning per AI-stödd leverans. Samlas in i en granskningslogg.</li>
+          <li><b>Value:</b> sparade nettotimmar efter verifieringsinsats.</li>
+          <li><b>Trust:</b> policyavvikelser och incidenter per kvartal.</li>
+        </ul>
+        <p>Använd siffrorna för att rikta utbildning dit fluency är lägst, skärpa eller lätta kontrollerna utifrån verkliga feldata och rapportera till ledningen som del av den vanliga kvalitetsuppföljningen.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Ditt eget arbete</h2>
+    <div class="task">
+      <p>Övning 11, Kör processen på en verklig leverans (30 min). Välj något du ska ta fram med AI-stöd de närmaste veckorna, med godkänt verktyg och godkänd data.</p>
+      <ol>
+        <li>Rama in: syfte, användare, framgångskriterier och vad ett fel kostar.</li>
+        <li>Klassa risken i verktyget högst upp och motivera med konsekvenser, inte arbetsinsats: vad händer om det blir fel och ingen märker det?</li>
+        <li>Utforma: läge, verktyg, data, granskningsnivå och godkännare.</li>
+        <li>Ta fram leveransen och gå igenom checklistan. Låt en kollega granska på den nivå riskklassen kräver.</li>
+        <li>Notera en lärdom att spara. Svaren förs in i planen i pass 8.</li>
+      </ol>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>Självtest</h2>
+    <div class="grid2e" id="quiz7"></div>
+    <div class="done"><button class="pri" id="done7">Markera modulen som klar</button><span class="note" id="score7"></span></div>
+  </div></div>
+</section>
+
+<!-- ================= MODUL 8 ================= -->
+<section class="view" id="v-modul-8">
+  <div class="band"><div class="wrap">
+    <h1>Modul 8: Din väg mot fluency</h1>
+    <p class="lead">Fluency är en praktik, inte ett certifikat. Skatta dig själv, se var du står på mognadstrappan och skriv din plan för de närmaste 90 dagarna. Texten sparas i den här webbläsaren. När du är klar kopierar du hela planen och klistrar in den i ett dokument.</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Självskattning (1 = inte än, 4 = konsekvent)</h3>
+        <div id="sa"></div>
+      </div>
+      <div class="panel" style="position:sticky;top:76px">
+        <h3>Din nivå</h3>
+        <div class="ladder" id="lad">
+          <div data-l="0"><b>Aware</b>Vet vad generativ AI är och var gränserna går</div>
+          <div data-l="1"><b>Practitioner</b>Använder AI regelbundet, verifierar rutinmässigt</div>
+          <div data-l="2"><b>Fluent</b>Väljer läge och verktyg medvetet, diagnostiserar fel</div>
+          <div data-l="3"><b>Champion</b>Utformar arbetsflöden och skyddsräcken för andra</div>
+        </div>
+        <div class="stats"><div class="stat"><b id="saN">0 av 12</b><span>Besvarade</span></div><div class="stat"><b id="saM">–</b><span>Medelvärde</span></div></div>
+        <p id="saMsg" class="okmsg"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2>8.1 Din plan</h2>
+    <div class="grid2">
+      <div class="panel" id="rep"></div>
+      <div class="panel" style="position:sticky;top:76px">
+        <h3>Planens status</h3>
+        <div class="stats"><div class="stat"><b id="repWords">0</b><span>Ord totalt</span></div><div class="stat"><b id="repDone">0 av 9</b><span>Fält påbörjade</span></div></div>
+        <div class="row"><button class="pri" id="repCopy">Kopiera hela planen</button><button id="repClear">Rensa</button></div>
+        <p class="note" id="repMsg" style="margin-top:10px">Texten finns bara i den här webbläsaren. Kopiera den till ett dokument för att spara den på riktigt.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <div class="sechead"><h2>8.2 Mognadstrappan</h2><button class="say" data-say="#t82">▶ Läs upp</button></div>
+      <div id="t82">
+        <p>Fluency växer i steg. <b>Aware</b> vet vad generativ AI är och var policyns gränser går, har gått grundkurserna och provat godkända verktyg. <b>Practitioner</b> använder AI regelbundet med strukturerade promptar, verifierar rutinmässigt och kan de fyra D:na och de fyra egenskaperna.</p>
+        <p><b>Fluent</b> är målnivån: väljer läge och verktyg medvetet, delegerar precist och diagnostiserar fel. Certifieringen Claude Certified Associate – Foundations ligger på den nivån. <b>Champion</b> utformar arbetsflöden, Skills och skyddsräcken för andra och äger validering, mätning och ständig förbättring.</p>
+        <p>Poängguide: mest 1–2 ger Aware; mest 2–3 ger Practitioner; mest 3 med flera 4:or på påstående 7–10 ger Fluent; 4:or på påstående 11–12 ger Champion. De flesta hamnar på Practitioner. Steget till Fluent handlar om medvetna val och diagnos, inte om att använda AI mer.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sechead"><h2>8.3 De första 90 dagarna</h2><button class="say" data-say="#t83">▶ Läs upp</button></div>
+      <div id="t83">
+        <p>För en organisation som inför arbetssättet:</p>
+        <ul>
+          <li><b>Establish, dag 1–30:</b> anta principer och riktlinjer, godkänn verktyg, alla går grundkurserna, utse AI champions och ansvariga ägare, välj 3–5 pilotfall klassade efter risk.</li>
+          <li><b>Practise, dag 31–60:</b> tillämpa processen och checklistan på piloterna, bygg gemensamma projekt, Skills och ett promptbibliotek, coacha i loopen, samla de första data om fel och tid, förbered champions för certifieringen.</li>
+          <li><b>Embed, dag 61–90:</b> justera kontrollerna utifrån pilotresultaten, gör den första självskattningen, skala upp, rapportera till ledningen och sätt mål för året.</li>
+        </ul>
+        <p>För dig själv: välj en åtgärd per fas i planen ovan, och bestäm ett datum för uppföljning med en kollega.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="band sec"><div class="wrap grid2e">
+    <div>
+      <h2>Bedömning</h2>
+      <p>Granska din plan själv, eller be en kollega göra det.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Kriterium</th><th>Godkänt</th><th>Mycket bra</th></tr></thead>
+        <tbody>
+          <tr><td>Belägg</td><td>Nivån motiveras</td><td>Konkreta exempel från det egna arbetet</td></tr>
+          <tr><td>Process</td><td>Leveransen har ramats in och riskklassats</td><td>Granskning, godkännande och lärdom är dokumenterade</td></tr>
+          <tr><td>Åtgärder</td><td>En åtgärd per fas</td><td>Åtgärderna är mätbara och har datum</td></tr>
+          <tr><td>Data</td><td>Bara grön data i övningarna</td><td>Dataklassen anges för varje steg i flödet</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div>
+      <div class="sechead"><h2>8.4 Sammanfattning</h2><button class="say" data-say="#t84">▶ Läs upp</button></div>
+      <div id="t84">
+        <p><b>Känn maskinen. Delegera medvetet. Beskriv precist. Bedöm kritiskt. Agera ansvarsfullt.</b></p>
+        <p>Verifiera sedan – korrekt, relevant, etiskt, effektivt, resurseffektivt – innan någon förlitar sig på resultatet.</p>
+        <p>”AI behöver din tillsyn för att skapa en produkt som spelar roll.” – AI Fluency for Builders</p>
+      </div>
+      <div class="done"><button class="pri" id="done8">Markera modulen som klar</button><span class="note" id="score8"></span></div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Kursen bygger på presentationen <i>Mot AI Fluency</i> v12 och <i>AI Fluency – Övningshäfte</i> v1.0 (Joacim Marklund, Consid, december 2026). Källor: Anthropic Academy – Claude 101, AI Capabilities and Limitations, AI Fluency: Framework &amp; Foundations och AI Fluency for Builders, samt Claude Certified Associate – Foundations Prep Course. AI Fluency Framework © Rick Dakan, Joseph Feller &amp; Anthropic, licensierat under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> – bearbetat och utökat av Consid, och den här bearbetningen delas under samma licens. Övrigt innehåll är Consids eget. Nordvik Bygg AB och alla övningsexempel är påhittade. Avsnittet om EU:s AI Act är ingen juridisk rådgivning.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const store={get(k,d){try{const v=localStorage.getItem('aif1_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('aif1_'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=(x,d=0)=>x.toLocaleString('sv-SE',{maximumFractionDigits:d,minimumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- routing ---------- */
+const views=['oversikt','modul-1','modul-2','modul-3','modul-4','modul-5','modul-6','modul-7','modul-8'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'oversikt';
+  views.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v);const a=document.querySelector(`.tabs a[data-v="${x}"]`);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  try{speechSynthesis.cancel()}catch(e){}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+/* ---------- route map + progress ---------- */
+const PASS=[['Känn maskinen','Målet, principerna, fyra egenskaper, capability spectrum','modul-1','m1'],['Delegation','Fyra D, tre lägen, delegation mapping','modul-2','m2'],['Description','Promptens anatomi, från behov till instruktion','modul-3','m3'],['Discernment','Tre referenser, tre utfall, kontrollerbara svar','modul-4','m4'],['Diligence och governance','Dataklassning, användningsfall, AI Act','modul-5','m5'],['Arbeta med AI-verktyg','Felsökning, verifiering, konfiguration','modul-6','m6'],['Validering och verifiering','Sexstegsprocessen, riskklasser, checklista','modul-7','m7'],['Din väg mot fluency','Självskattning och 90-dagarsplan','modul-8','m8']];
+function renderRoute(){const d=store.get('done',{});$('#route').innerHTML=PASS.map((p,i)=>`<div class="st pilot"><div class="n">${i+1}</div><h3>${p[0]}</h3><p>${p[1]} · ca 2 h</p><a class="chip" href="#${p[2]}">Modul ${i+1}${d[p[3]]?' ✓':''}</a></div>`).join('')}
+const DONE=[1,2,3,4,5,6,7,8].map(i=>['#done'+i,'m'+i]);
+function prog(){const d=store.get('done',{});const n=DONE.filter(x=>d[x[1]]).length;$('#prog').textContent=`${n} av ${DONE.length} moduler klara`;
+  DONE.forEach(([b,k])=>{$('#ck'+k.slice(1)).textContent=d[k]?'✓':'';$(b).textContent=d[k]?'Klar ✓ (klicka för att ångra)':'Markera modulen som klar'});renderRoute()}
+DONE.forEach(([b,k])=>$(b).addEventListener('click',()=>{const d=store.get('done',{});d[k]=!d[k];store.set('done',d);prog()}));
+
+/* ---------- speech ---------- */
+let speaking=null;
+$$('[data-say]').forEach(b=>b.addEventListener('click',()=>{
+  try{const ss=window.speechSynthesis;if(!ss)throw 0;
+    if(speaking===b){ss.cancel();speaking=null;b.textContent='▶ Läs upp';return}
+    ss.cancel();$$('[data-say]').forEach(x=>x.textContent='▶ Läs upp');
+    const u=new SpeechSynthesisUtterance($(b.dataset.say).innerText.replace(/[→]/g,', ').replace(/[−]/g,' minus '));u.lang='sv-SE';
+    const v=ss.getVoices().find(v=>/^sv/i.test(v.lang));if(v)u.voice=v;
+    u.onend=()=>{b.textContent='▶ Läs upp';speaking=null};speaking=b;b.textContent='■ Stoppa';ss.speak(u);
+  }catch(e){b.textContent='Uppläsning stöds inte här'}
+}));
+
+/* ---------- quiz + experiment cards ---------- */
+function quiz(el,key,Q,scoreEl){
+  const saved=store.get('q_'+key,{});
+  el.innerHTML=Q.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="${key}${i}" value="${j}" ${saved[i]===j?'checked':''}> ${o}</label>`).join('')}<div class="fb" id="${key}fb${i}"></div></div>`).join('');
+  const upd=()=>{const s=store.get('q_'+key,{});let r=0,n=0;Q.forEach((q,i)=>{if(s[i]!=null){n++;const ok=s[i]===q.a;if(ok)r++;const f=$('#'+key+'fb'+i);f.className='fb on '+(ok?'r':'w');f.textContent=(ok?'Rätt. ':'Inte riktigt. ')+q.w}});scoreEl.textContent=n?`${r} av ${Q.length} rätt`:''};
+  el.addEventListener('change',e=>{const m=e.target.name.match(/(\d+)$/);const s=store.get('q_'+key,{});s[+m[1]]=+e.target.value;store.set('q_'+key,s);upd()});upd();
+}
+function cards(el,E,apply,label){
+  label=label||'Kör experimentet';
+  el.innerHTML=E.map((e,i)=>`<div class="card"><h3>${e.h}</h3><p>${e.q}</p><div class="q" style="border:0;padding:0;margin:0">${e.o.map((o,j)=>`<label><input type="radio" name="${el.id}${i}" value="${j}"> ${o}</label>`).join('')}</div><div class="row" style="margin-top:8px"><button class="pri" data-ex="${i}">${label}</button></div><div class="ans" id="${el.id}a${i}"></div></div>`).join('');
+  el.addEventListener('click',ev=>{const b=ev.target.closest('[data-ex]');if(!b)return;const i=+b.dataset.ex,x=E[i];const v=document.querySelector(`input[name=${el.id}${i}]:checked`);const a=$('#'+el.id+'a'+i);a.className='ans on';
+    if(!v){a.innerHTML='<span class="cU">Gissa först, välj ett alternativ.</span>';return}
+    a.textContent=(+v.value===x.a?'Rätt gissat. ':'Det blev något annat. ')+x.w;if(apply)apply(x)});
+}
+const toTop=id=>$('#'+id+' .band').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+
+/* ================= ÖVERSIKT: systemkartan ================= */
+const SYS={input:'Input – verksamhetens behov och delegation mapping. Pass 2 (delegation mapping) och pass 7 (rama in).',principles:'Principles – sex principer som styr beteendet. Pass 1, och etiken bakom dem i pass 5.',governance:'Governance – bedöm användningsfall, klassa data, granska Skills, känn till kontrollerna. Pass 5 och riskklasserna i pass 7.','4d':'The 4D framework – Delegation (pass 2), Description (pass 3), Discernment (pass 4) och Diligence (pass 5).',machine:'The machine – fyra egenskaper och capability spectrum. Pass 1.',modes:'Modes – automation, augmentation och agency. Pass 2.',tools:'AI tools – prompttekniker, felsökning, ingång och modell, kontext och konfiguration, visat med Claude. Pass 6.',goal:'The goal – AI Fluency: effective, efficient, ethical, safe. Pass 1 och de fem kvalitetskriterierna i pass 7.',loop:'Feedback loop – validera, verifiera, mät och lär. Pass 7 och 8.'};
+$('#sys').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;$$('#sys .b').forEach(x=>x.classList.toggle('on',x===b));$('#sysMsg').textContent=SYS[b.dataset.c]});
+
+/* ================= MODUL 1: capability spectrum ================= */
+const TASKS=[
+ ['Sammanfatta en rapport på 20 sidor åt en kollega',0,'Steerability','Att sammanfatta material som ryms i kontexten är en styrka. Kontrollera som vanligt att inget viktigt föll bort.'],
+ ['Översätta ett kundmejl till engelska',0,'Next token prediction','Översättning är en styrka. Läs igenom innan det skickas, särskilt namn och belopp.'],
+ ['Skriva utkast till statusrapport från mötesanteckningar',0,'Next token prediction','Första utkast från underlag du själv ger är en styrka.'],
+ ['Räkna ut återbetalningstiden för en investering',2,'Next token prediction','Siffror i löptext förutsägs, de räknas inte ut.',{code:1,codeMsg:'Med code execution räknas siffrorna ut. Kontrollera ändå antagandena och en siffra själv.'}],
+ ['Analysera fritextsvar i en medarbetarenkät',1,'Steerability','AI kan klassificera i volym, men tolkningen behöver verifieras: följer den andan eller bara bokstaven?'],
+ ['Ta reda på vilket regelverk som gäller för en planerad tjänst',2,'Knowledge','Utan sökning svarar modellen ur träningsdata, med knowledge cutoff och ojämn täckning.',{web:1,webMsg:'Med webbsökning kan den hitta aktuella källor. Kontrollera mot den officiella källan.'}],
+ ['Svara på en fråga om vår interna prismodell',2,'Knowledge','Nischad intern kunskap finns inte i träningsdata. Svaret blir en gissning.',{doc:1,docMsg:'Med prismodellen bifogad kan den svara ur dokumentet. Kontrollera mot källan.'}],
+ ['Besluta vilken av två leverantörer vi ska välja',2,'Accountability','AI kan ta fram kriterier och jämföra, men beslutet och ansvaret stannar hos människan.'],
+ ['Skriva ett svårt besked till en medarbetare',2,'Accountability','Empati och omdöme. AI kan hjälpa med formuleringar, men beskedet är ditt.'],
+ ['Formatera en tabell till en presentation',0,'Steerability','Formatering är en styrka. Ge ett exempel på formatet.'],
+ ['Kartlägga konkurrenters erbjudanden, med källor',2,'Knowledge','Utan sökning riskerar källorna att vara påhittade.',{web:1,webMsg:'Med research eller webbsökning blir det en researchsyntes med källor. Följ upp citaten.'}],
+ ['Bedöma om en avtalsklausul är acceptabel',2,'Accountability','Ett juridiskt bedömningsbeslut. AI kan förbereda, men inte bedöma åt dig.']
+];
+const ZN=['AI är stark','AI hjälper','Du äger det'];
+$('#cTask').innerHTML=TASKS.map((t,i)=>`<option value="${i}">${i+1}. ${t[0]}</option>`).join('');
+function drawCap(){const t=TASKS[+$('#cTask').value],x=t[4]||{};let z=t[1],msg=t[3];
+  [['web','#cWeb'],['doc','#cDoc'],['code','#cCode']].forEach(([k,id])=>{if($(id).checked&&x[k]!=null){z=x[k];msg=x[k+'Msg']}});
+  const anyOn=$('#cWeb').checked||$('#cDoc').checked||$('#cCode').checked;
+  if(t[2]==='Accountability'&&anyOn)msg+=' Funktionerna ändrar inget här: ansvaret avgör zonen, inte förmågan.';
+  [0,1,2].forEach(i=>$('#z'+i).classList.toggle('on',i===z));$('#cProp').textContent=t[2];$('#cZone').textContent=ZN[z];$('#cMsg').textContent=msg}
+['#cTask','#cWeb','#cDoc','#cCode'].forEach(s=>$(s).addEventListener('change',drawCap));
+function setCap(i,w,d,c){$('#cTask').value=String(i);$('#cWeb').checked=!!w;$('#cDoc').checked=!!d;$('#cCode').checked=!!c;drawCap()}
+$('#cReset').addEventListener('click',()=>setCap(0));setCap(0);
+cards($('#exps1'),[
+ {h:'a) Regelverk utan sökning',q:'Du ber AI ta reda på vilket regelverk som gäller för en planerad tjänst. Webbsökningen är avstängd. Var hamnar uppgiften?',o:['AI är stark','AI hjälper – du verifierar','Du äger det'],a:2,set:[5],w:'Utan sökning svarar modellen ur sitt minne, som har en cutoff och ojämn täckning. Regelverk ändras. Svaret kan låta helt säkert och ändå vara inaktuellt.'},
+ {h:'b) Samma fråga med webbsökning',q:'Nu slår du på webbsökning. Vad händer med uppgiften?',o:['Den flyttar till AI är stark','Den flyttar till AI hjälper – du verifierar','Den stannar hos dig'],a:1,set:[5,1],w:'Grounding flyttar uppgiften ett steg, men inte hela vägen. Källan finns oftast nu, men detaljerna – paragrafer, datum, undantag – behöver kontrolleras mot den officiella texten.'},
+ {h:'c) Beslut med alla verktyg',q:'Du ska välja mellan två leverantörer. Du slår på sökning, bifogar offerterna och aktiverar code execution. Var hamnar beslutet?',o:['AI är stark','AI hjälper – du verifierar','Du äger det'],a:2,set:[7,1,1,1],w:'Ingen funktion flyttar ansvar. AI kan ta fram kriterier, poängsätta och lyfta avvägningar, men beslutet och ansvaret stannar hos människan.'}
+],x=>{setCap(...x.set);toTop('v-modul-1')});
+quiz($('#quiz1'),'m1',[
+ {q:'Hur definierar AI Fluency Framework AI Fluency?',o:['Att använda AI i så många uppgifter som möjligt','Förmågan att arbeta med AI-system på sätt som är effektiva, resurseffektiva, etiska och säkra','Att kunna skriva bra promptar'],a:1,w:'Definitionen kommer från Dakan, Feller och Anthropic. Målet är inte användning utan att användningen håller.'},
+ {q:'AI ger dig en källförteckning med trovärdiga men påhittade artiklar. Vilka egenskaper samverkar?',o:['Working memory × Steerability','Next token prediction × Knowledge','Steerability × Knowledge'],a:1,w:'En trovärdig fortsättning fyller en lucka i det modellen vet. Svaret ser ut som en källförteckning eftersom det är så källförteckningar ser ut.'},
+ {q:'AI räknar säkert men fel. Vilken åtgärd är riktad mot orsaken?',o:['Be den vara mer noggrann','Låt code execution eller ett kalkylark räkna','Byt till en längre prompt'],a:1,w:'Siffror i text förutsägs som text. Kod räknar ut dem.'},
+ {q:'Varför ska man testa om när modellerna byts?',o:['Eftersom förmågor kan dyka upp, eller försvinna, med varje modellgeneration','Eftersom gamla promptar slutar fungera helt','Eftersom licensen kräver det'],a:0,w:'Emergenta förmågor gör utvecklingen delvis oförutsägbar. Verifiera en ny förmåga innan du förlitar dig på den.'},
+ {q:'Vilken princip bygger på deployment diligence?',o:['Purpose before tool','Human accountability','Keep learning'],a:1,w:'En människa äger alltid resultatet. AI assisterar, den skriver aldrig under.'}
+],$('#score1'));
+
+/* ================= MODUL 2: delegation mapping ================= */
+const STEPS=[['Extrahera belopp och datum från kvitton',0,0,0,1],['Kontrollera utlägget mot resepolicyn',0,1,1,1],['Skriva utkast till undantagsbeslut',0,1,1,1],['Svara medarbetaren om beslutet',1,1,1,1],['Slutgodkänna och frigöra betalningen',2,2,2,1]];
+const RV=['Kan göras ogjort','Svårt att ångra','Kan inte göras ogjort'],SK=['Låg','Medel','Hög'],AC=['Rutin','Delat ansvar','Ägaren beslutar'];
+let DS=STEPS.map(s=>s.slice(1));let dPreset=0;
+function outcome(s){if(s[2]===2||(s[0]===2&&s[1]===2))return'M';if(s[0]===0&&s[1]===0)return'A';return'T'}
+const ON={A:'Automatisera',T:'Tillsammans',M:'Människan'};
+function drawMap(){
+  const sel=(i,k,arr)=>`<select data-i="${i}" data-k="${k}" aria-label="${['Reversibility','Stakes','Accountability'][k]}">${arr.map((t,j)=>`<option value="${j}"${DS[i][k]===j?' selected':''}>${t}</option>`).join('')}</select>`;
+  $('#dmap').innerHTML=`<div class="stp hd"><span>Steg</span><span>Reversibility</span><span>Stakes</span><span>Accountability</span><span style="text-align:center">Utfall</span></div>`+STEPS.map((s,i)=>{const o=outcome(DS[i]);return`<div class="stp"><span><b>${i+1}.</b> ${s[0]}</span>${sel(i,0,RV)}${sel(i,1,SK)}${sel(i,2,AC)}<div><div class="out o-${o}">${ON[o]}</div>${o==='T'?`<label class="rv"><input type="checkbox" data-rv="${i}"${DS[i][3]?' checked':''}> Granskare utsedd</label>`:''}</div></div>`}).join('');
+  const os=DS.map(outcome);['A','T','M'].forEach(k=>$('#d'+k).textContent=os.filter(x=>x===k).length);
+  const msgs=[];
+  os.forEach((o,i)=>{if(o==='T'&&!DS[i][3])msgs.push(`Steg ${i+1} görs ”tillsammans”, men ingen granskare är utsedd. I praktiken är det automatiserat.`)});
+  if(os[4]!=='M')msgs.push('Betalningen frigörs nu utan att någon står till svars. Ansvar kan inte delegeras: bedöm varje steg för sig.');
+  if(dPreset===1)msgs.unshift('Halo delegation: stegen bedömdes som rutin för att det första gick bra.');
+  const nm=o=>os.map((x,i)=>x===o?STEPS[i][0].toLowerCase():null).filter(Boolean);
+  const A=nm('A'),T=nm('T'),M=nm('M');
+  const sent='Ärlig beskrivning: '+[A.length?'AI sköter: '+A.join(', ')+'.':'',T.length?'AI tar fram underlag och ekonomichefen granskar: '+T.join(', ')+'.':'',M.length?'En människa ansvarar för: '+M.join(', ')+'.':'Ingen människa godkänner något steg.'].filter(Boolean).join(' ');
+  $('#dMsg').className=msgs.length?'warn':'okmsg';$('#dMsg').textContent=(msgs.length?msgs.join(' ')+' ':'')+sent;
+}
+$('#dmap').addEventListener('change',e=>{const t=e.target;if(t.dataset.rv!=null){DS[+t.dataset.rv][3]=t.checked?1:0}else{DS[+t.dataset.i][+t.dataset.k]=+t.value}dPreset=-1;$('#dPre').value='0';drawMap()});
+function setMap(p){dPreset=p;DS=STEPS.map(s=>s.slice(1));if(p===1)DS=DS.map(s=>[0,0,0,1]);if(p===2)[1,2,3].forEach(i=>DS[i][3]=0);$('#dPre').value=String(Math.max(0,p));drawMap()}
+$('#dPre').addEventListener('change',()=>setMap(+$('#dPre').value));$('#dReset').addEventListener('click',()=>setMap(0));setMap(0);
+cards($('#exps2'),[
+ {h:'a) Det första steget gick bra',q:'AI har extraherat belopp ur kvitton felfritt i en månad. Kan slutgodkännandet av betalningen också automatiseras?',o:['Ja, steg 1 visar att AI klarar flödet','Nej, varje steg bedöms för sig','Ja, om AI anger hög säkerhet'],a:1,p:1,w:'Det är halo delegation. Att steg 1 fungerar säger inget om steg 5, som inte kan göras ogjort och där någon måste stå till svars. Se varningen i verktyget.'},
+ {h:'b) Ingen granskar',q:'Steg 2–4 görs ”tillsammans”, men ingen har fått i uppdrag att granska. Vad är de i praktiken?',o:['Tillsammans','Automatiserade','Stannar hos människan'],a:1,p:2,w:'En granskning som aldrig bemannas betyder att AI:s utkast går rakt igenom. Varje steg som görs tillsammans behöver en namngiven granskare.'},
+ {h:'c) Utkastet går direkt ut',q:'Steg 3 ändras: undantagsbeslutet skickas direkt och kan inte tas tillbaka, och ett fel blir dyrt. Vad blir utfallet?',o:['Automatisera','Tillsammans','Stannar hos människan'],a:2,p:3,w:'Låg reversibility och höga insatser tillsammans flyttar steget till människan. Prova att sätta tillbaka reversibility: då blir det ett steg för samarbete med granskning.'}
+],x=>{if(x.p===3){setMap(0);DS[2][0]=2;DS[2][1]=2;dPreset=-1;drawMap()}else setMap(x.p);toTop('v-modul-2')});
+quiz($('#quiz2'),'m2',[
+ {q:'Vilka tre frågor ställer du om varje steg i en delegation mapping?',o:['Kostnad, tid och kvalitet','Reversibility, stakes och accountability','Vem, vad och när'],a:1,w:'Kan steget göras ogjort, vad kostar ett fel, och vem ansvarar? Ansvar kan inte delegeras.'},
+ {q:'Vilket läge innebär att AI konfigureras att arbeta självständigt för din räkning?',o:['Automation','Augmentation','Agency'],a:2,w:'I agency sätter du beteende, gränser och eskalering. Det kräver mest diligence och uppföljning.'},
+ {q:'Vad är halo delegation?',o:['Att lämna ett steg till AI för att det förra gick bra','Att låta AI granska sitt eget arbete','Att delegera till flera AI-verktyg samtidigt'],a:0,w:'Varje steg bedöms för sig. Ett lyckat steg säger inget om nästa.'},
+ {q:'Vilken mening beskriver resultatet korrekt?',o:['”Vår AI granskar avtal automatiskt.”','”Claude gör utkastet till ändringarna; vår jurist godkänner varje ändring.”','”AI har ersatt avtalsgranskningen.”'],a:1,w:'En ärlig mening säger vem som gör utkastet och vem som godkänner.'},
+ {q:'Vilka två D:n bildar den inre loopen?',o:['Delegation och Diligence','Description och Discernment','Delegation och Description'],a:1,w:'Description och Discernment upprepas inuti arbetet. Delegation och Diligence ramar in det.'}
+],$('#score2'));
+
+/* ================= MODUL 3: promptbyggaren ================= */
+const PC={role:'Du är en erfaren projektledare som rapporterar till en styrgrupp.',context:'Projekt Nova är ett nytt beställningssystem för Nordvik Bygg AB (214 anställda). Det är tre veckor försenat på grund av integrationen med affärssystemet. 80 % av budgeten är förbrukad; prognosen håller om förseningen stannar vid två veckor till. Planerad driftstart är 2 mars.',task:'Skriv en statusuppdatering som ber styrgruppen godkänna två veckors förlängning.',constraints:'Max 200 ord, neutral ton, ingen teknisk jargong. Använd bara fakta som anges här.',format:'Format: tre rubriker – Status, Risk, Beslut som behövs – och en mening per beslutsalternativ.',flag:'Flagga det du är osäker på i stället för att gissa.'};
+const PG={role:'vem som skriver och med vilken auktoritet',context:'fakta om projektet – den hittar på detaljer',task:'vad texten ska åstadkomma',constraints:'längd, ton och vilka fakta som får användas',format:'hur svaret ska vara uppbyggt',flag:'vad den ska göra när den är osäker'};
+const PL={role:'Role',context:'Context',task:'Task',constraints:'Constraints',format:'Output format',flag:'Flagga'};
+const pOn=()=>{const o={};$$('[data-pc]').forEach(c=>o[c.dataset.pc]=c.checked);return o};
+function drawPrompt(){const o=pOn();const keys=['role','context','task','constraints','format','flag'];
+  const parts=keys.filter(k=>o[k]&&k!=='task'||k==='task').map(k=>k==='task'&&!o.task?`<i>vag uppgift</i>\nSkriv något om vårt nya projekt till styrgruppen.`:o[k]?`<i>${PL[k]}</i>\n${PC[k]}`:'').filter(Boolean);
+  $('#pOut').innerHTML=parts.join('\n\n');
+  const g=keys.filter(k=>!o[k]);$('#pN').textContent=['role','context','task','constraints','format'].filter(k=>o[k]).length+' av 5';$('#pG').textContent=g.length;
+  const b=v=>o[v]?1:0,cl=x=>Math.max(1,Math.min(5,x));
+  const Q=[['Correct',cl(1+2*b('context')+b('constraints')+b('flag'))],['Relevant',cl(1+2*b('task')+b('context')+b('role'))],['Ethical',cl(3+b('constraints')+b('flag'))],['Effective',cl(1+b('task')+b('format')+b('context')+b('role'))],['Efficient',cl(1+b('format')+b('constraints')+b('task')+b('context'))]];
+  $('#pBars').innerHTML='<p class="note" style="margin:0">Uppskattad kvalitet (1–5), en illustration</p>'+Q.map(([n,v])=>`<div class="br"><span>${n}</span><div class="tr"><i style="width:${v*20}%;background:${v>=4?'var(--ok)':v>=3?'var(--water)':'var(--hot)'}"></i></div><span class="v">${v}</span></div>`).join('');
+  $('#pMsg').className=g.length?'warn':'okmsg';
+  $('#pMsg').textContent=g.length?'AI måste gissa: '+g.map(k=>PG[k]).join('; ')+'.':'Inget kvar att gissa. Svaret går oftast att använda efter lätt redigering – men kontrollera fakta ändå.';
+}
+$$('[data-pc]').forEach(c=>c.addEventListener('change',drawPrompt));
+function setPrompt(ks){$$('[data-pc]').forEach(c=>c.checked=ks.includes(c.dataset.pc));drawPrompt()}
+$('#pReset').addEventListener('click',()=>setPrompt(['task']));$('#pAll').addEventListener('click',()=>setPrompt(['role','context','task','constraints','format']));setPrompt([]);
+cards($('#exps3'),[
+ {h:'a) Den vaga prompten',q:'Du skriver bara ”Skriv något om vårt nya projekt till styrgruppen.” Vad gör AI oftast?',o:['Ber om mer information','Skriver en generisk text och hittar på detaljer','Vägrar svara'],a:1,set:[],w:'Svaret blir flytande, generiskt och fullt av rimliga men påhittade detaljer. Det saknar en tydlig begäran till styrgruppen. Se hur mycket AI måste gissa.'},
+ {h:'b) Påhittade siffror',q:'Vilken enskild komponent minskar risken för påhittade siffror mest?',o:['Role','Context','Output format'],a:1,set:['task','context'],w:'Med fallets fakta i prompten behöver modellen inte fylla luckor. Constraints (”använd bara fakta som anges här”) förstärker effekten.'},
+ {h:'c) Alla fem',q:'Med alla fem komponenterna – vad återstår?',o:['Inget, svaret kan skickas direkt','Lätt redigering och kontroll av fakta','Lika mycket arbete som förut'],a:1,set:['role','context','task','constraints','format'],w:'Svaret går att använda efter lätt redigering. Men allt är ett utkast tills det är kontrollerat: Verify, don\'t trust. Lägg till ”flagga osäkerheter” också.'}
+],x=>{setPrompt(x.set);toTop('v-modul-3')});
+cards($('#exps3b'),[
+ {h:'Fall A',q:'Ett team ber AI bygga en försäljningsdashboard. Krav: ”visa försäljning per månad”. AI bygger ett tydligt stapeldiagram och alla tester går igenom. Säljcheferna är missnöjda: de behövde se vilka affärer som är i riskzonen denna månad.',o:['Förståelse','Krav','Spec','Prompt'],a:0,w:'Ett förståelsefel i användarens röst. Testet gick igenom, men specen motsvarade inte det verkliga behovet.'},
+ {h:'Fall B',q:'En bokningssida ska ”laddas snabbt”. AI bygger den, testarna tycker att den känns okej, men kunder med långsam uppkoppling ger upp.',o:['Förståelse','Krav','Spec','Prompt'],a:1,w:'Ett kravfel: ”snabbt” gjordes aldrig mätbart.'},
+ {h:'Fall C',q:'Servicetekniker ska se dagens arbetsordrar. Specen väljer en daglig Excel-export. Teknikerna har bara mobiltelefon med sig.',o:['Förståelse','Krav','Spec','Prompt'],a:2,w:'Ett specfel: behov och kriterier var tydliga, men specen valde fel teknik för användarnas situation.'},
+ {h:'Fall D',q:'Specen säger att rapporten ska filtreras per region. AI-instruktionen utelämnar filtret, och rapporten visar alla regioner.',o:['Förståelse','Krav','Spec','Prompt'],a:3,w:'Ett promptfel – det enda av de fyra fallen som löses med en bättre prompt. A–C kräver verksamhetsförståelse, kärnan i kravanalys.'}
+],null,'Visa svaret');
+quiz($('#quiz3'),'m3',[
+ {q:'Vilka är promptens fem komponenter enligt CCA-kursen?',o:['Mål, budget, tid, risk, kvalitet','Role, context, task, constraints, output format','Fråga, svar, exempel, källa, ton'],a:1,w:'De fem bär nästan all vikt. Uppgiftstypen avgör vad du stramar åt.'},
+ {q:'Testet går igenom men användaren är missnöjd. Var letar du?',o:['I prompten','Längre bak, i kravet eller i användarens röst','I verktyget'],a:1,w:'Bygget gjorde det det blev tillsagt. Specen matchade inte det verkliga behovet.'},
+ {q:'Vad innebär performance description?',o:['Att definiera hur AI ska bete sig i interaktionen','Att mäta hur snabbt AI svarar','Att beskriva resultatets format'],a:0,w:'Kortfattad eller utförlig, stöttande eller utmanande. Format hör till product description.'},
+ {q:'Hur bryter du ned en komplex fråga?',o:['Ställ alla delfrågor i en lång prompt','Kriterier → poängsätt alternativen → lyft avvägningar → rekommendera','Be om ett kort svar först'],a:1,w:'Varje steg får full uppmärksamhet, och resonemanget blir synligt.'},
+ {q:'Var skapas det mesta av kvaliteten?',o:['I den första prompten','I Description–Discernment-loopen','I valet av modell'],a:1,w:'Beskriv, generera, bedöm, förfina – och gå tillbaka när målet behöver skärpas.'}
+],$('#score3'));
+
+/* ================= MODUL 4: hitta felen ================= */
+const TOK=[['Q3 2026 var klart det bästa kvartalet i företagets historia.',6],['Intäkterna ökade med 12 % till 48,2 mkr',1],['och bruttomarginalen förbättrades till 21,4 %,',2],['vilket gav ett rörelseresultat på 6,1 mkr.',3],['Kundnöjdheten steg till ett NPS på 41,',0],['och det nya kontoret i Sandviken öppnade 1 september,',5],['vilket stärker vår regionala närvaro.',0],['Företaget har nu 214 anställda.',0],['Framåt väntas högre materialpriser under Q4, vilket styrelsen bör följa.',0],['Sammantaget går Nordvik Bygg in i årets sista kvartal i en mycket stark position.',6],['[Något som uppdraget kräver saknas]',4]];
+const ERR={1:'Intäkterna ökade med 8,1 % (48,2 mot 44,6 mkr), inte 12 %. Referens: källan.',2:'Marginalen sjönk från 22,9 % till 21,4 %. Referens: källan. Varningssignal: framing bias.',3:'Rörelseresultatet finns inte i källan. Påhittad detalj, och uppdraget förbjuder siffror utanför källan.',4:'Orderstocken (112 mkr) saknas trots att uppdraget kräver den. Referens: kravet.',5:'Kontoret öppnade i Gävle, inte Sandviken. Referens: källan. Påhittad detalj.',6:'”Klart det bästa kvartalet” och ”mycket stark position” saknar stöd och bryter kravet på neutral ton. Referens: krav och professionell standard. Varningssignal: säker ton.'};
+let flags=new Set(),shown=false;
+function drawAns(){$('#ans').innerHTML=TOK.map((t,i)=>`<span class="tok${t[1]?' err':''}${flags.has(i)?' flag':''}${shown&&t[1]?' show':''}" data-t="${i}" role="button" tabindex="0">${esc(t[0])}${shown&&t[1]?`<sup>${t[1]}</sup>`:''}</span>`).join(' ');
+  const found=new Set([...flags].map(i=>TOK[i][1]).filter(Boolean));$('#aF').textContent=flags.size;$('#aR').textContent=shown?found.size:'–'}
+function tokClick(e){const s=e.target.closest('[data-t]');if(!s)return;const i=+s.dataset.t;flags.has(i)?flags.delete(i):flags.add(i);drawAns()}
+$('#ans').addEventListener('click',tokClick);$('#ans').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tokClick(e)}});
+$('#aShow').addEventListener('click',()=>{shown=true;drawAns();const found=new Set([...flags].map(i=>TOK[i][1]).filter(Boolean));const fp=[...flags].filter(i=>!TOK[i][1]).length;
+  $('#aMsg').className='okmsg';$('#aMsg').innerHTML=`Du hittade ${found.size} av 6${fp?`, och markerade ${fp} del${fp>1?'ar':''} som inte är bland de sex`:''}.<br>`+Object.entries(ERR).map(([k,v])=>`<b>${k}.</b> ${v}`).join('<br>')});
+$('#aReset').addEventListener('click',()=>{flags=new Set();shown=false;$$('#aOut button').forEach(b=>b.setAttribute('aria-pressed','false'));$('#aOutMsg').style.display='none';$('#aMsg').className='okmsg';$('#aMsg').textContent='Klicka på det du ifrågasätter. Klicka igen för att ta bort markeringen.';drawAns()});
+const OUTW=['Inte riktigt. Siffrorna stämmer inte med källan, så svaret kan inte gå till styrelsen som det är.','Rätt. Felen går att rätta mot källan, men siffrorna måste kontrolleras rad för rad innan det går till styrelsen.','Försvarbart om du inte hinner rätta, men felen går att åtgärda mot källan. Utfallet ”behöver revideras” räcker.'];
+$('#aOut').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;$$('#aOut button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const o=+b.dataset.o;const m=$('#aOutMsg');m.style.display='';m.className=o===1?'okmsg':'warn';m.textContent=OUTW[o]});
+drawAns();
+cards($('#exps4'),[
+ {h:'a) Marginalen',q:'Svaret säger att bruttomarginalen ”förbättrades till 21,4 %”. Vilken referens avslöjar felet?',o:['Kravet','Källmaterialet','Professionell standard'],a:1,e:2,w:'Källan visar 22,9 % året innan. Marginalen sjönk. Siffran 21,4 % är rätt, men riktningen är fel – ett fel som lätt passerar.'},
+ {h:'b) Rörelseresultatet',q:'”Vilket gav ett rörelseresultat på 6,1 mkr.” Vilken varningssignal är det?',o:['Inre motsägelse','Påhittad detalj','Framing bias'],a:1,e:3,w:'Siffran finns inte i källan. Den passar ämnet och ser rimlig ut – precis vad next token prediction producerar.'},
+ {h:'c) Det ingen prompt stoppar',q:'Vilket av felen kan en bättre prompt minst förhindra?',o:['Det påhittade rörelseresultatet','Den saknade orderstocken','Tonen och vinklingen'],a:2,e:6,w:'Begränsning till källan stoppar påhittade siffror, och uppdragets punkter som rubriker fångar det som saknas. Omdöme om ton och vinkling kräver fortfarande en mänsklig läsare.'}
+],x=>{flags=new Set(TOK.map((t,i)=>t[1]===x.e?i:-1).filter(i=>i>=0));shown=false;drawAns();toTop('v-modul-4')});
+quiz($('#quiz4'),'m4',[
+ {q:'Vilka tre referenser kontrollerar du ett AI-svar mot?',o:['Krav, källmaterial och professionell standard','Längd, ton och format','Modell, prompt och verktyg'],a:0,w:'Täcker det allt? Går det att spåra? Skulle det hålla i min bransch?'},
+ {q:'Vilka är de tre utfallen?',o:['Godkänt, underkänt, oklart','Klart att använda, behöver revideras, kräver mänskligt övertagande','Låg, medel, hög'],a:1,w:'Utfallet ”behöver revideras” betyder en specifik lucka som noteras och itereras.'},
+ {q:'Vad är framing bias?',o:['Att svaret är för långt','Att svaret lutar åt det din prompt antyder','Att svaret saknar rubriker'],a:1,w:'Modellen följer gärna din vinkling. Be den ifrågasätta dig.'},
+ {q:'Vad gör Best-of-N?',o:['Väljer automatiskt det bästa svaret','Kör samma fråga flera gånger; där svaren skiljer sig tittar en människa','Ber om N källor'],a:1,w:'Variation mellan körningar är en signal att kontrollera, eller att räkna med kod.'},
+ {q:'Var gömmer sig subtila fel oftast?',o:['I det som läser bra och låter säkert','I korta svar','I svar med många rubriker'],a:0,w:'Granska hårdast det som låter säkert. Flytande är inte samma sak som korrekt.'}
+],$('#score4'));
+
+/* ================= MODUL 5: dataklassning och användningsfall ================= */
+const GD=[['Företagets publicerade årsredovisning',0,'Publicerat material.'],['Interna mötesanteckningar utan personuppgifter',1,'Endast internt.'],['En kundlista med namn och e-postadresser',2,'Personuppgifter i mängd. Bild 28 nämner namn och kontaktuppgifter under gult, men häftet klassar listan som röd: vid tveksamhet, klassa uppåt.'],['Anonymiserad statistik från en medarbetarenkät',1,'Anonymiserad men intern. Gul tills den publiceras.'],['En lönelista för alla anställda',2,'Personuppgifter och känslig ekonomisk information.'],['Ett utkast till offert till en kund, med priser',1,'Ej offentliggjord affär, endast internt.'],['Patientjournaler från en vårdkund',2,'Hälsodata, reglerad.'],['En offentlig produktbroschyr',0,'Publicerat material.'],['Källkod från en kunds system',2,'Röd tills avtalet säger annat: tredje parts konfidentiella uppgifter.'],['Inloggningsuppgifter och API-nycklar',2,'Ladda aldrig upp inloggningsuppgifter eller hemligheter.']];
+const GC=[['A. Skriva utkast till ett blogginlägg om ett avslutat projekt, utifrån offentlig information',0,'Helt lämpligt. Låg risk.'],['B. Sammanfatta pseudonymiserade kundintervjuer till en rapport för kunden',1,'Lämpligt med granskning. Medel risk, projektledaren godkänner.'],['C. Låta AI rangordna arbetssökande och skicka avslag till de lägst rankade',2,'Olämpligt som beskrivet. Rangordning av sökande är högrisk enligt AI Acts bilaga III. Som mest AI-stöd med mänskligt beslut och juridisk granskning.'],['D. Ta fram ett första utkast till ändringar i ett kundavtal',1,'Lämpligt med granskning. Hög risk: juristen godkänner varje ändring.'],['E. Låta en agent skicka betalningspåminnelser till kunder automatiskt',1,'Lämpligt med granskning. Sätt regler för eskalering och stickprov. Medel risk, ägaren godkänner upplägget.']];
+function items(el,list,labels,cls,key){const s=store.get(key,{});
+  el.innerHTML=list.map((d,i)=>{const v=s[i];const st=v==null?'':v===d[1]?' r':' w';return`<div class="it${st}"><span>${d[0]}</span><div class="seg">${labels.map((l,j)=>`<button class="${cls[j]}" data-i="${i}" data-v="${j}" aria-pressed="${v===j}">${l}</button>`).join('')}</div><div class="fbx${v!=null?' on':''}">${v==null?'':(v===d[1]?'<span class="cS">Rätt.</span> ':'<span class="cU">Inte riktigt – '+labels[d[1]].toLowerCase()+'.</span> ')+d[2]}</div></div>`}).join('')}
+function drawGov(){items($('#gData'),GD,['Grönt','Gult','Rött'],['g','y','rd'],'gd');items($('#gCase'),GC,['Lämpligt','Med granskning','Olämpligt'],['g','y','rd'],'gc');
+  const a=store.get('gd',{}),b=store.get('gc',{});const n=GD.filter((d,i)=>a[i]===d[1]).length+GC.filter((d,i)=>b[i]===d[1]).length;$('#gS').textContent=n}
+[['#gData','gd'],['#gCase','gc']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const s=store.get(k,{});s[+b.dataset.i]=+b.dataset.v;store.set(k,s);drawGov()}));
+$('#gReset').addEventListener('click',()=>{store.set('gd',{});store.set('gc',{});drawGov()});drawGov();
+cards($('#exps5'),[
+ {h:'a) Kundlistan',q:'En kundlista med namn och e-postadresser. Vilken färg?',o:['Grönt','Gult','Rött'],a:2,k:'gd',i:2,w:'Personuppgifter i mängd blir röda. Bild 28 placerar enstaka namn och kontaktuppgifter under gult – när du tvekar, klassa uppåt.'},
+ {h:'b) Kundens källkod',q:'Du vill att AI ska förklara en funktion i källkod från en kunds system. Vilken färg har koden?',o:['Grönt','Gult','Rött tills avtalet säger annat'],a:2,k:'gd',i:8,w:'Källkoden är tredje parts konfidentiella uppgifter. Kontrollera avtalet och vilka verktyg som är godkända innan något laddas upp.'},
+ {h:'c) Rangordna sökande',q:'AI ska rangordna arbetssökande och skicka avslag automatiskt. Hur bedöms användningsfallet?',o:['Helt lämpligt','Lämpligt med granskning','Olämpligt som beskrivet'],a:2,k:'gc',i:2,w:'Rekrytering är högrisk enligt AI Acts bilaga III från december 2027, och beslutet påverkar enskildas rättigheter. Som mest kan AI ge stöd åt ett mänskligt beslut.'}
+],x=>{const s=store.get(x.k,{});s[x.i]=x.a;store.set(x.k,s);drawGov();toTop('v-modul-5')});
+quiz($('#quiz5'),'m5',[
+ {q:'Vilka tre delkompetenser har Diligence?',o:['Creation, transparency och deployment','Product, process och performance','Problem, platform och task'],a:0,w:'Var genomtänkt i valet av system, var ärlig om AI:s roll, och stå för det du använder eller delar.'},
+ {q:'När är mänsklig granskning obligatorisk?',o:['Bara när AI anger låg säkerhet','Vid höga insatser, när steget inte kan ångras, när mottagaren är kund, ledning eller myndighet, eller när regler styr innehållet','Alltid, för allt'],a:1,w:'Trösklarna bestäms i förväg. Eskalering sker enligt policy, inte i stunden.'},
+ {q:'Vad ska du kontrollera innan en Skill aktiveras?',o:['Källa, räckvidd och lämplighet','Pris, storlek och språk','Hur populär den är'],a:0,w:'Vem publicerade den, vad kommer den åt i sessionen, och har den mer förmåga än jobbet kräver?'},
+ {q:'Vad kräver AI Acts artikel 4 efter Digital Omnibus av en organisation som använder AI?',o:['Att alla anställda certifieras','Att vidta åtgärder för att stödja AI-kunnighet hos personalen','Att AI-användning anmäls till tillsynsmyndigheten'],a:1,w:'En insatsplikt utan krävd nivå. Spara underlag – kurser, mognadstrappan och KPI:er.'},
+ {q:'Vad gäller för en chatt i incognito-läge?',o:['Inget sparas någonstans','Den hålls utanför historik och Memory, men lagring och exporter gäller fortfarande','Den får innehålla röd data'],a:1,w:'Incognito ändrar inte dataklassningen. Röd data är röd även där.'}
+],$('#score5'));
+
+/* ================= MODUL 6: konfigurera en gång ================= */
+const PLACES=['Fasta instruktioner','Kunskapsbas','Skill','Memory','Code Execution','Prompten'];
+const CFG=[['Mottagare, ton och längd för veckorapporten',0,40],['”Ange alltid källa och avsnitt”',0,10],['Grafisk profil och aktuell prislista',1,150],['Projektets ordlista och bakgrund',1,200],['Stegvis procedur för att granska en offert',2,120],['Kund A:s uppgifter ska aldrig synas hos kund B',3,20],['Räkna ut budgetavvikelsen i procent',4,15],['Den här veckans anteckningar',5,0]];
+const CFW=['Regler för beteende hör hemma i de fasta instruktionerna.','Fakta och referenser hör hemma i kunskapsbasen.','Återkommande procedurer paketeras som en Skill.','Kontinuitet inom ett projekt, åtskild från andra, är projektavgränsat Memory.','Siffror räknas ut med Code Execution.','Det som ändras varje gång stannar i prompten.'];
+function drawCfg(){const s=store.get('cfg',{});
+  $('#cfg').innerHTML=CFG.map((c,i)=>{const v=s[i];const st=v==null?'':v===c[1]?' r':' w';return`<div class="it${st}"><span>${c[0]}</span><select data-i="${i}" aria-label="Plats för ${esc(c[0])}"><option value="">Välj plats</option>${PLACES.map((p,j)=>`<option value="${j}"${v===j?' selected':''}>${p}</option>`).join('')}</select><div class="fbx${v!=null?' on':''}">${v==null?'':(v===c[1]?'<span class="cS">Rätt.</span> ':'<span class="cU">Inte riktigt – '+PLACES[c[1]].toLowerCase()+'.</span> ')+CFW[c[1]]}</div></div>`}).join('');
+  const ok=CFG.filter((c,i)=>s[i]===c[1]);$('#cfR').textContent=ok.length;$('#cfW').textContent='≈ '+fmt(ok.reduce((a,c)=>a+c[2],0))}
+$('#cfg').addEventListener('change',e=>{const t=e.target;const s=store.get('cfg',{});if(t.value==='')delete s[+t.dataset.i];else s[+t.dataset.i]=+t.value;store.set('cfg',s);drawCfg()});
+$('#cfReset').addEventListener('click',()=>{store.set('cfg',{});drawCfg()});drawCfg();
+cards($('#exps6'),[
+ {h:'a) Samma rättelse varje vecka',q:'Du rättar tonen i veckorapporten varje vecka. Var hör åtgärden hemma?',o:['I nästa veckas prompt','I de fasta instruktionerna','I Memory'],a:1,i:0,w:'Rättelser är en friktionssignal. En rättelse du gör varje vecka hör hemma i konfigurationen, inte i nästa veckas prompt.'},
+ {h:'b) Samtalet glider',q:'Ett långt samtal har börjat ignorera en instruktion från början. Vad gör du först?',o:['Upprepar instruktionen med versaler','Sammanfattar beslut och öppna frågor och börjar om i ett nytt samtal','Byter till en större modell'],a:1,w:'Working memory × steerability: tidiga instruktioner bleknar när kontexten växer. Summarize och restart. Behövs det varje gång: persist.'},
+ {h:'c) Siffrorna i rapporten',q:'Rapporten ska innehålla summor och procentsatser. Hur tas siffrorna fram?',o:['I texten, och sedan kontrollerar du','Med Code Execution','Genom att be modellen vara noggrann'],a:1,i:6,w:'Sifferregeln: varje siffra som ska användas eller rapporteras räknas ut med kod. Prosa förutsäger rimliga siffror.'}
+],x=>{if(x.i!=null){const s=store.get('cfg',{});s[x.i]=CFG[x.i][1];store.set('cfg',s);drawCfg();toTop('v-modul-6')}});
+quiz($('#quiz6'),'m6',[
+ {q:'Vilken ingång passar ett återkommande arbetsflöde?',o:['Chat','Project','Research'],a:1,w:'Project ger fasta instruktioner, en kuraterad kunskapsbas och en egen samtalslista.'},
+ {q:'Svaret blev generiskt. Trolig orsak?',o:['Tunt sammanhang','Fel modell','För kort ordgräns'],a:0,w:'Lägg till bakgrunden AI inte kunde gissa: mottagare, syfte, situation.'},
+ {q:'Vilken modell passar rutinmässig klassificering i stor volym?',o:['Haiku','Sonnet','Opus'],a:0,w:'Haiku för volym, Sonnet för det mesta professionella arbetet, Opus för komplext omdöme med höga insatser.'},
+ {q:'Vad är friktionssignalen ”variation”, och vad gör du åt den?',o:['Svaren varierar mellan kollegor – bygg en gemensam Skill eller kunskapsbas','Modellen svarar olika varje gång – byt modell','Promptarna är olika långa – korta ned dem'],a:0,w:'Upprepning → sparad kontext; rättelser → konfiguration; variation → gemensam Skill eller kunskapsbas.'},
+ {q:'Vilken verifieringsmetod riktar sig mot working memory?',o:['Låt kod räkna','Starta om långa sessioner','Förankra i källor'],a:1,w:'Sammanfatta, upprepa målet och börja om när ett samtal börjar glida.'}
+],$('#score6'));
+
+/* ================= MODUL 7: riskklass och checklista ================= */
+const RK=[{n:'Låg',c:'L',k:'Användaren verifierar själv.',g:'Inget utöver det vanliga arbetet.',e:'Internt, inte känsligt, lätt att ändra – till exempel idégenerering, sammanfattningar av offentligt material, interna utkast.'},{n:'Medel',c:'M',k:'Kollegial granskning mot de fem kriterierna.',g:'Ansvarig chef eller projektledare.',e:'Interna beslut eller externt innehåll med begränsad påverkan – till exempel analyser, rapporter, kundkommunikation, kod i icke-kritiska system.'},{n:'Hög',c:'H',k:'Expertgranskning, dokumenterad verifiering, eventuellt en DPIA.',g:'Ansvarig ägare, plus juridik och säkerhet vid behov.',e:'Påverkar enskildas rättigheter, hälsa, ekonomi, regelefterlevnad eller säkerhet – till exempel personuppgifter, avtal och större beslut.'}];
+const RF=[['#rD','datakänslighet'],['#rP','påverkan'],['#rM','mottagare'],['#rR','reglering']];
+function drawRisk(){const v=RF.map(([s])=>+$(s).value);const m=Math.max(...v);const r=RK[m];
+  $('#rK').textContent=r.n;$('#rK').className='risk '+r.c;$('#rEx').textContent=r.e;$('#rC').textContent=r.k;$('#rG').textContent=r.g;
+  $('#rW').textContent=m===0?'Inget lyfter klassen.':RF.filter((f,i)=>v[i]===m).map(f=>f[1]).join(', ')+'. Den högsta faktorn avgör.'}
+RF.forEach(([s])=>$(s).addEventListener('change',drawRisk));
+const RPRE=[[0,0,0,0],[1,1,1,0],[2,2,2,2]];
+function setRisk(a){RF.forEach(([s],i)=>$(s).value=String(a[i]));drawRisk()}
+$('#rPre').addEventListener('change',()=>setRisk(RPRE[+$('#rPre').value]));$('#rReset').addEventListener('click',()=>{$('#rPre').value='0';setRisk(RPRE[0])});setRisk(RPRE[0]);
+const CK=[['Innan du börjar',['Syfte, mottagare och framgångskriterier nedskrivna','Risknivå klassad; verktyget godkänt för den här datan','Läge valt: automation, augmentation eller agency','Ansvarig ägare och granskare utsedda']],['Medan du arbetar',['Promptens komponenter: role, context, task, constraints, output format och exempel','Antaganden och osäkerheter efterfrågade och lästa','Nyckelfakta, siffror och källor verifierade med en andra metod','Resultatet jämfört med den ursprungliga inramningen – inte bara putsat']],['Före leverans',['Alla fem kriterier kontrollerade och luckor åtgärdade','Granskning gjord på den nivå riskklassen kräver','AI:s bidrag noterat i leveransen eller dokumentationen','Lärdomar och återanvändbara promptar sparade för teamet']]];
+function drawCk(){const s=store.get('ck',{});let n=0,k=0;
+  $('#ckl').innerHTML=CK.map(([h,l])=>`<div class="panel"><h3>${h}</h3>${l.map(t=>{const id=k++;if(s[id])n++;return`<label><input type="checkbox" data-ck="${id}"${s[id]?' checked':''}> ${t}</label>`}).join('')}</div>`).join('');$('#ckN').textContent=n+' av 12'}
+$('#ckl').addEventListener('change',e=>{const s=store.get('ck',{});s[e.target.dataset.ck]=e.target.checked;store.set('ck',s);drawCk()});
+$('#ckReset').addEventListener('click',()=>{store.set('ck',{});drawCk()});drawCk();
+cards($('#exps7'),[
+ {h:'a) Intern sammanfattning',q:'En intern sammanfattning av en offentlig rapport, för teamet. Riskklass?',o:['Låg','Medel','Hög'],a:0,set:[0,0,0,0],w:'Grön data, liten påverkan, intern mottagare. Användaren verifierar själv.'},
+ {h:'b) Samma analys till kunden',q:'Samma sammanfattning ska nu skickas till kunden som en del av en rapport. Riskklass?',o:['Låg','Medel','Hög'],a:1,set:[0,1,1,0],w:'Mottagaren lyfter klassen. Kollegial granskning mot de fem kriterierna, och projektledaren godkänner.'},
+ {h:'c) Avtalsändring',q:'Ett utkast till ändringar i ett kundavtal, med kundens priser. Riskklass?',o:['Låg','Medel','Hög'],a:2,set:[1,1,1,2],w:'Ett avtal styr innehållet. Expertgranskning, dokumenterad verifiering och juristens godkännande av varje ändring.'}
+],x=>{setRisk(x.set);toTop('v-modul-7')});
+quiz($('#quiz7'),'m7',[
+ {q:'Vilket steg i processen motsvarar Discernment?',o:['Rama in','Genomför och verifiera','Följ upp och lär'],a:1,w:'Gör arbetet och kontrollera resultatet mot de fem kriterierna under tiden.'},
+ {q:'Vilka är de fem kvalitetskriterierna?',o:['Correct, relevant, ethical, effective, efficient','Snabb, billig, säker, enkel, rätt','Effective, efficient, ethical, safe, scalable'],a:0,w:'Varje AI-stött resultat kontrolleras mot alla fem.'},
+ {q:'Vad avgör riskklassen?',o:['Hur mycket arbete leveransen tog','Konsekvenserna: datakänslighet, påverkan, mottagare och reglering','Vilken modell som användes'],a:1,w:'Fråga: vad händer om det här blir fel och ingen märker det?'},
+ {q:'Vem godkänner användning med medelrisk?',o:['Medarbetaren själv','Ansvarig chef eller projektledare','AI championen'],a:1,w:'Ansvarig ägare godkänner medel- och högrisk och ansvarar för utfallet.'},
+ {q:'Vilket mått följer Trust?',o:['Andel medarbetare på nivå Practitioner','Sparade nettotimmar','Policyavvikelser och incidenter per kvartal'],a:2,w:'Adoption, Quality, Value och Trust – några få indikatorer räcker.'}
+],$('#score7'));
+
+/* ================= MODUL 8: självskattning och plan ================= */
+const SA=['Jag kan förklara vad generativ AI är och var gränserna går.','Jag vet vilka AI-verktyg och dataklasser som är godkända för mitt arbete.','Jag använder AI i arbetet minst varje vecka.','Jag verifierar fakta, siffror och källor innan jag använder ett resultat.','Jag anger sammanhang, mottagare och format när jag promptar.','Jag noterar var AI har bidragit i mitt arbete.','Jag väljer läge och verktyg medvetet för varje uppgift.','Jag kartlägger stegen i en uppgift innan jag delegerar dem.','Jag kan diagnostisera varför ett resultat misslyckades och rätta det på rätt nivå.','Jag konfigurerar återkommande arbete i stället för att skriva om.','Jag utformar arbetsflöden och skyddsräcken som andra använder.','Jag coachar kollegor och delar promptar, Skills och lärdomar.'];
+const LVL=['Aware','Practitioner','Fluent','Champion'];
+function level(s){const v=SA.map((q,i)=>s[i]).filter(x=>x!=null);if(v.length<12)return null;const m=v.reduce((a,b)=>a+b,0)/12;
+  if(s[10]===4&&s[11]===4)return 3;const f=[6,7,8,9].filter(i=>s[i]===4).length;if(m>=2.75&&f>=2)return 2;if(m>=2)return 1;return 0}
+function drawSA(){const s=store.get('sa',{});
+  $('#sa').innerHTML=SA.map((q,i)=>`<div class="sa"><span>${i+1}. ${q}</span><div class="seg">${[1,2,3,4].map(n=>`<button data-i="${i}" data-v="${n}" aria-pressed="${s[i]===n}">${n}</button>`).join('')}</div></div>`).join('');
+  const v=SA.map((q,i)=>s[i]).filter(x=>x!=null);$('#saN').textContent=v.length+' av 12';$('#saM').textContent=v.length?fmt(v.reduce((a,b)=>a+b,0)/v.length,1):'–';
+  const l=level(s);$$('#lad div').forEach(d=>d.classList.toggle('on',l!=null&&+d.dataset.l===l));
+  $('#saMsg').textContent=l==null?'Besvara alla tolv påståenden för att se din nivå.':`Du hamnar på ${LVL[l]}. `+['Nästa steg: använd godkända verktyg varje vecka och verifiera rutinmässigt.','Steget till Fluent handlar om medvetna val och diagnos, inte om att använda AI mer. Titta på påstående 7–10.','Du är på målnivån. Certifieringen Claude Certified Associate – Foundations ligger här.','Du utformar för andra. Äg validering, mätning och ständig förbättring.'][l];
+  saveRep()}
+$('#sa').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const s=store.get('sa',{});s[+b.dataset.i]=+b.dataset.v;store.set('sa',s);drawSA()});
+const REPS=[['Min nivå och belägg','Vilken nivå ger självskattningen? Ge två konkreta exempel från ditt arbete som stöder den. (Pass 8)'],['Mitt arbetsflöde','Flödet från pass 2: stegen, utfallet per steg, granskningspunkterna och din ärliga mening.'],['Data och användningsfall','Dataklass för varje steg, bedömning av användningsfallet och vem som godkänner. (Pass 5)'],['Leveransen: rama in och klassa','Syfte, användare, framgångskriterier, vad ett fel kostar, riskklass och motivering. (Pass 7)'],['Leveransen: utforma, verifiera, granska','Läge, verktyg, data och prompt; vilka kriterier och checklistepunkter som fångade något; vem som granskade. (Pass 3, 4 och 7)'],['Konfiguration','Vad du har flyttat från prompten till instruktioner, kunskapsbas eller Skills. (Pass 6)'],['Establish, dag 1–30','En åtgärd, med datum.'],['Practise, dag 31–60','En åtgärd, med datum.'],['Embed, dag 61–90','En åtgärd, med datum, och en lärdom att spara i promptbiblioteket. Bestäm ett datum för uppföljning med en kollega.']];
+const rd=store.get('rep',{t:[]});
+$('#rep').innerHTML=REPS.map((r,i)=>`<div class="rp"><label for="rp${i}">${i+1}. ${r[0]}</label><small>${r[1]}</small><textarea id="rp${i}" rows="4">${esc(rd.t[i]||'')}</textarea></div>`).join('');
+function saveRep(){const t=REPS.map((r,i)=>$('#rp'+i).value);store.set('rep',{t});
+  const w=t.join(' ').trim().split(/\s+/).filter(Boolean).length;$('#repWords').textContent=fmt(w);$('#repDone').textContent=t.filter(x=>x.trim()).length+' av '+REPS.length}
+$('#rep').addEventListener('input',saveRep);
+function repText(){const s=store.get('sa',{}),l=level(s);
+  return `MIN PLAN MOT AI FLUENCY\n\nSjälvskattning: ${l==null?'inte klar':LVL[l]}\n${SA.map((q,i)=>`${i+1}. ${q} ${s[i]??'–'}`).join('\n')}\n\n`+REPS.map((r,i)=>`${i+1}. ${r[0].toUpperCase()}\n${$('#rp'+i).value.trim()||'(tomt)'}`).join('\n\n')}
+$('#repCopy').addEventListener('click',async()=>{const t=repText();try{await navigator.clipboard.writeText(t);$('#repMsg').textContent='Planen är kopierad. Klistra in den i ett dokument.'}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');$('#repMsg').textContent='Planen är kopierad.'}catch(e2){$('#repMsg').textContent='Kopieringen stöds inte här. Markera texten i rutorna och kopiera manuellt.'}ta.remove()}});
+$('#repClear').addEventListener('click',()=>{if(!confirm('Rensa all text i planen?'))return;REPS.forEach((r,i)=>$('#rp'+i).value='');saveRep()});
+drawSA();
+
+prog();route();
+}
+
+</script>
+</body>
+</html>
