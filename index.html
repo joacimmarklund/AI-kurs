@@ -199,11 +199,92 @@ textarea{width:100%;font:15px/1.5 Inter,sans-serif;padding:10px;border-radius:10
 @media(max-width:820px){.stp.hd{display:none}.sys{grid-template-columns:1fr}.sys .inp,.sys .out,.sys .gov,.sys .d4,.sys .med,.sys .loop{grid-column:1;grid-row:auto}.stp{grid-template-columns:1fr 1fr}.ckl,.ladder{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.zones{grid-template-columns:1fr}.ckl,.ladder{grid-template-columns:1fr}}
 @media print{nav.top,.say,.done,button{display:none!important}.view{display:block!important}}
+
+/* Startsida (intro) */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 35%,#1d3f86 0%,#0f2350 55%,#091733 100%);color:#fff;overflow:auto;display:none}
+#intro.on{display:block}
+body.intro-open{overflow:hidden}
+#net{position:fixed;inset:0;width:100%;height:100%;display:block}
+.in-wrap{position:relative;max-width:980px;margin:0 auto;padding:clamp(32px,8vh,90px) 24px 48px;text-align:center}
+.in-eye{letter-spacing:.2em;text-transform:uppercase;font-size:13px;font-weight:600;color:#9fb8ff;margin:0}
+.in-title{font:800 clamp(42px,7vw,84px)/1.02 Archivo,Inter,sans-serif;margin:.15em 0 .1em;color:#fff;letter-spacing:-.01em}
+.in-sub{font-size:clamp(17px,2vw,21px);color:#cfdcff;margin:0 0 34px}
+.in-sub b{color:#fff}
+.d4{display:flex;justify-content:center;gap:clamp(10px,2.5vw,26px);flex-wrap:wrap}
+.dsym{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;width:118px;padding:14px 6px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);transition:transform .25s,background .25s,border-color .25s;animation:bob 5s ease-in-out infinite}
+.dsym:nth-child(2){animation-delay:-1.2s}.dsym:nth-child(3){animation-delay:-2.4s}.dsym:nth-child(4){animation-delay:-3.6s}
+.dsym svg{width:46px;height:46px;fill:none;stroke:#9fb8ff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.dsym span{font-weight:600;font-size:14px}
+.dsym:hover,.dsym:focus-visible,.dsym.on{transform:translateY(-6px) scale(1.06);background:rgba(255,255,255,.14);border-color:#9fb8ff;animation-play-state:paused}
+.dsym:hover svg,.dsym:focus-visible svg,.dsym.on svg{stroke:#fff}
+.dsym:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.in-cap{min-height:3.2em;max-width:620px;margin:16px auto 30px;color:#dbe5ff;font-size:16px}
+.in-cap b{color:#fff}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto 34px;perspective:900px}
+.flip{all:unset;cursor:pointer;display:block;height:170px;border-radius:16px}
+.flip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.flip .f{position:relative;display:block;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip[aria-pressed=true] .f{transform:rotateY(180deg)}
+.fr,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.18)}
+.fr{background:rgba(255,255,255,.07)}
+.fr svg{width:42px;height:42px;fill:none;stroke:#9fb8ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.fr b{font:800 19px Archivo,Inter,sans-serif}.fr small{color:#b9c9f5;font-size:13px}
+.bk{background:#fff;color:#0f2350;transform:rotateY(180deg);font-size:14px;line-height:1.45}
+.bk b{display:block;font:800 16px Archivo,Inter,sans-serif;margin-bottom:4px;color:#1a4fd6}
+.flip:hover .fr{background:rgba(255,255,255,.13);border-color:#9fb8ff}
+.in-go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0f2350;font:800 18px Archivo,Inter,sans-serif;padding:16px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
+.in-go span{transition:transform .2s}
+.in-go:hover,.in-go:focus-visible{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.in-go:hover span{transform:translateX(5px)}
+.in-go:focus-visible{outline:3px solid #9fb8ff;outline-offset:4px}
+.in-foot{color:#9fb8ff;font-size:14px;margin:16px auto 0}
+.in-wrap p{margin-left:auto;margin-right:auto}
+#intro.leave{animation:leave .5s ease forwards}
+@keyframes leave{to{opacity:0;transform:scale(1.03)}}
+.brand a{color:inherit;text-decoration:none}
+@media(max-width:700px){.who{grid-template-columns:1fr;max-width:340px}.flip{height:150px}.dsym{width:100px}}
+@media(prefers-reduced-motion:reduce){.dsym{animation:none}.flip .f{transition:none}#intro.leave{animation:none}}
+@media print{#intro{display:none!important}}
 </style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-label="Välkommen till kursen Mot AI Fluency">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="in-wrap">
+    <p class="in-eye">Consid · Gävle</p>
+    <h1 class="in-title">Mot AI Fluency</h1>
+    <p class="in-sub">En interaktiv kurs av <b>Joacim Marklund</b></p>
+
+    <div class="d4" id="d4" aria-label="De fyra kompetenserna">
+      <button class="dsym" data-d="0" aria-describedby="dCap"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h14M22 24l12-12M22 24l12 12" /><circle cx="38" cy="10" r="4"/><circle cx="38" cy="38" r="4"/><circle cx="6" cy="24" r="3"/></svg><span>Delegation</span></button>
+      <button class="dsym" data-d="1" aria-describedby="dCap"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h28M10 20h22M10 28h26M10 36h14"/><path d="M30 38l10-10 3 3-10 10h-3z"/></svg><span>Description</span></button>
+      <button class="dsym" data-d="2" aria-describedby="dCap"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="11"/><path d="M28 28l12 12"/><path d="M15 20l4 4 7-8"/></svg><span>Discernment</span></button>
+      <button class="dsym" data-d="3" aria-describedby="dCap"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v11c0 10-7 17-15 21C16 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg><span>Diligence</span></button>
+    </div>
+    <p class="in-cap" id="dCap">Fyra mänskliga kompetenser bär kursen. Peka eller klicka på en symbol.</p>
+
+    <div class="who">
+      <button class="flip" aria-pressed="false"><span class="f">
+        <span class="fr"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="8"/><path d="M9 42c2-9 8-13 15-13s13 4 15 13"/></svg><b>Joacim Marklund</b><small>Kursens författare</small></span>
+        <span class="bk"><b>Konsult</b>Verksamhetsutveckling, kravanalys och projektledning. Trettio år med verksamhetsnära IT, affärs- och verksamhetsanalys.</span>
+      </span></button>
+      <button class="flip" aria-pressed="false"><span class="f">
+        <span class="fr"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="26" rx="3"/><path d="M18 14V9h12v5M8 25h32"/></svg><b>Consid</b><small>Gävle</small></span>
+        <span class="bk"><b>Consid</b>Kursen är Consids tillägg till Anthropic Academy: en process för att validera och verifiera AI-stödda leveranser.</span>
+      </span></button>
+      <button class="flip" aria-pressed="false"><span class="f">
+        <span class="fr"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="11"/><path d="M17 28l-4 14 11-5 11 5-4-14"/><path d="M19 19l4 4 7-7"/></svg><b>Certifierad</b><small>Claude Certified Associate</small></span>
+        <span class="bk"><b>CCA – Foundations</b>Kursen förbereder också för certifieringen. Nivån Fluent motsvarar den.</span>
+      </span></button>
+    </div>
+
+    <button class="in-go" id="inGo">Gå in i kursen <span aria-hidden="true">→</span></button>
+    <p class="in-foot">8 pass · cirka 16 timmar · 12 övningar</p>
+  </div>
+</div>
 <nav class="top"><div class="wrap">
-  <div class="brand">Mot AI Fluency</div>
+  <div class="brand"><a href="#start" title="Till startsidan">Mot AI Fluency</a></div>
   <div class="tabs">
     <a href="#oversikt" data-v="oversikt">Översikt</a>
     <a href="#modul-1" data-v="modul-1">1 Maskinen <span class="ck" id="ck1"></span></a>
@@ -1554,6 +1635,41 @@ $('#repClear').addEventListener('click',()=>{if(!confirm('Rensa all text i plane
 drawSA();
 
 prog();route();
+}
+
+/* ================= STARTSIDA (intro) ================= */
+{
+const intro=document.getElementById('intro');
+const D=[['Delegation','Att sätta mål och avgöra om, när och hur AI ska användas. Ansvar kan aldrig delegeras.'],['Description','Att beskriva mål så att AI ger användbara resultat. Brief:a som till en skicklig konsult.'],['Discernment','Att korrekt bedöma hur användbart ett resultat är. Flytande är inte samma sak som korrekt.'],['Diligence','Att ta ansvar för vad vi gör med AI och hur. Ansvaret stannar hos den som använder verktyget.']];
+const cap=document.getElementById('dCap');
+document.querySelectorAll('.dsym').forEach(b=>{const show=()=>{document.querySelectorAll('.dsym').forEach(x=>x.classList.toggle('on',x===b));const d=D[+b.dataset.d];cap.innerHTML=`<b>${d[0]}.</b> ${d[1]}`;pulse(+b.dataset.d)};b.addEventListener('mouseenter',show);b.addEventListener('focus',show);b.addEventListener('click',show)});
+document.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))));
+
+/* nätverk av noder i bakgrunden – följer muspekaren */
+const cv=document.getElementById('net'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,N=[],mouse={x:-999,y:-999},raf=null,hue=[0,0,0,0];
+const COL=['#9fb8ff','#7fe0c2','#ffd28a','#ff9f8a'];
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);
+  const n=Math.round(Math.min(90,W*H/16000));N=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,g:i%4}))}
+function pulse(g){hue[g]=1}
+function tick(){cx.clearRect(0,0,W,H);
+  for(const p of N){const dx=mouse.x-p.x,dy=mouse.y-p.y,d=Math.hypot(dx,dy);if(d<160&&d>1){p.vx+=dx/d*.02;p.vy+=dy/d*.02}
+    p.vx*=.985;p.vy*=.985;if(Math.hypot(p.vx,p.vy)<.12){p.vx+=(Math.random()-.5)*.05;p.vy+=(Math.random()-.5)*.05}
+    p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(159,184,255,${(1-d/130)*.28})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  for(const p of N){const h=hue[p.g];cx.fillStyle=h>.02?COL[p.g]:'rgba(207,220,255,.8)';cx.beginPath();cx.arc(p.x,p.y,2+h*3,0,7);cx.fill()}
+  hue=hue.map(h=>h*.96);
+  raf=requestAnimationFrame(tick)}
+addEventListener('resize',()=>{if(intro.classList.contains('on'))size()});
+intro.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+intro.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+
+function open(){intro.classList.remove('leave');intro.classList.add('on');document.body.classList.add('intro-open');size();if(!reduce&&!raf)tick();else if(reduce){tick();cancelAnimationFrame(raf);raf=null}}
+function close(){cancelAnimationFrame(raf);raf=null;intro.classList.remove('on','leave');document.body.classList.remove('intro-open')}
+function check(){const h=location.hash.slice(1);if(h===''||h==='start')open();else close()}
+document.getElementById('inGo').addEventListener('click',()=>{if(reduce){location.hash='oversikt';return}intro.classList.add('leave');setTimeout(()=>{location.hash='oversikt'},450)});
+addEventListener('hashchange',check);check();
 }
 
 </script>
