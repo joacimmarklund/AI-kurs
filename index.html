@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mot AI Fluency – pilotkurs</title>
+<meta name="description" content="Interaktiv kurs i att arbeta med generativ AI på sätt som är effektiva, resurseffektiva, etiska och säkra.">
+<meta name="theme-color" content="#0f2350">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Fluency">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -246,6 +255,15 @@ body.intro-open{overflow:hidden}
 @media(max-width:700px){.who{grid-template-columns:1fr;max-width:340px}.flip{height:150px}.dsym{width:100px}}
 @media(prefers-reduced-motion:reduce){.dsym{animation:none}.flip .f{transition:none}#intro.leave{animation:none}}
 @media print{#intro{display:none!important}}
+.in-app{margin:14px auto 0}
+.in-inst{all:unset;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px}
+.in-inst:hover,.in-inst:focus-visible{background:rgba(255,255,255,.12)}
+.in-inst[hidden],.nav-inst[hidden],.in-hint[hidden]{display:none}
+.in-hint{color:#cfdcff;font-size:14px;margin:10px auto 0}
+.nav-inst{margin-left:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;min-height:30px;padding:0 12px;font-size:13px;cursor:pointer}
+.nav-inst:hover{background:rgba(255,255,255,.12)}
+/* App i fristående läge: respektera telefonens kanter */
+@media (display-mode: standalone){nav.top{padding-top:env(safe-area-inset-top)}#intro .in-wrap{padding-top:max(32px,calc(env(safe-area-inset-top) + 24px))}}
 </style>
 </head>
 <body>
@@ -281,8 +299,11 @@ body.intro-open{overflow:hidden}
 
     <button class="in-go" id="inGo">Gå in i kursen <span aria-hidden="true">→</span></button>
     <p class="in-foot">8 pass · cirka 16 timmar · 12 övningar</p>
+    <p class="in-app"><button class="in-inst" data-install hidden>⤓ Installera som app</button></p>
+    <p class="in-hint" id="iosHint" hidden>Installera som app: tryck på Dela <span aria-hidden="true">⎙</span> och välj <b>Lägg till på hemskärmen</b>.</p>
   </div>
 </div>
+
 <nav class="top"><div class="wrap">
   <div class="brand"><a href="#start" title="Till startsidan">Mot AI Fluency</a></div>
   <div class="tabs">
@@ -296,7 +317,7 @@ body.intro-open{overflow:hidden}
     <a href="#modul-7" data-v="modul-7">7 Validering <span class="ck" id="ck7"></span></a>
     <a href="#modul-8" data-v="modul-8">8 Plan <span class="ck" id="ck8"></span></a>
   </div>
-  <div class="prog" id="prog">0 av 8 moduler klara</div>
+  <div class="prog"><span id="prog">0 av 8 moduler klara</span> <button class="nav-inst" data-install hidden>⤓ Installera app</button></div>
 </div></nav>
 
 <main>
@@ -1670,6 +1691,22 @@ function close(){cancelAnimationFrame(raf);raf=null;intro.classList.remove('on',
 function check(){const h=location.hash.slice(1);if(h===''||h==='start')open();else close()}
 document.getElementById('inGo').addEventListener('click',()=>{if(reduce){location.hash='oversikt';return}intro.classList.add('leave');setTimeout(()=>{location.hash='oversikt'},450)});
 addEventListener('hashchange',check);check();
+}
+
+/* ================= APP (PWA) ================= */
+{
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+let deferred=null;
+const btns=Array.from(document.querySelectorAll('[data-install]'));
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)btns.forEach(b=>b.hidden=false)});
+btns.forEach(b=>b.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;btns.forEach(x=>x.hidden=true)}));
+addEventListener('appinstalled',()=>btns.forEach(x=>x.hidden=true));
+const hint=document.getElementById('iosHint');
+if(hint&&ios&&!standalone&&location.protocol.startsWith('http'))hint.hidden=false;
 }
 
 </script>

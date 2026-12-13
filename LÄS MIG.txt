@@ -1,0 +1,61 @@
+MOT AI FLUENCY – PILOTKURS, APPVERSION
+======================================
+
+Interaktiv kurs på svenska, cirka 16 timmar i åtta pass. Bygger på
+presentationen Mot AI Fluency v12 och AI Fluency – Övningshäfte v1.0
+(Joacim Marklund, Consid, december 2026).
+
+Kursen fungerar som vanlig webbsida och kan dessutom installeras som app
+(PWA). Som app får den en egen ikon, öppnas i ett eget fönster utan
+webbläsarens adressfält och fungerar offline efter första besöket.
+
+INNEHÅLL I PAKETET
+------------------
+index.html              Hela kursen: startsida, åtta pass, verktyg,
+                        självtest, checklista och planmall.
+manifest.webmanifest    Appens namn, färger, ikoner och genvägar.
+sw.js                   Service worker: sparar kursen för offlinebruk.
+icons/                  Appikoner (6 bilder).
+README.md               Beskrivning för GitHub.
+LÄS MIG.txt             Den här filen.
+
+LÄGGA UT PÅ GITHUB PAGES
+------------------------
+Alla filer och mappen icons ska ligga i repots rot, bredvid varandra.
+Appdelen fungerar bara via https (GitHub Pages), inte när index.html
+öppnas direkt från datorn – då fungerar kursen som vanlig webbsida.
+
+1. Öppna repot på GitHub och välj Add file > Upload files.
+2. Dra in index.html, manifest.webmanifest, sw.js, README.md och
+   LÄS MIG.txt. Dra sedan in hela mappen icons, så att filerna hamnar
+   i icons/ i repot.
+3. Klicka på Commit changes. Är Pages redan påslaget syns appen efter
+   någon minut. Annars: Settings > Pages, grenen main, mappen / (root).
+
+INSTALLERA APPEN
+----------------
+Dator (Chrome eller Edge): klicka på "Installera som app" på startsidan,
+  i menyraden, eller på installationsikonen i adressfältet.
+Android (Chrome): "Installera som app", eller menyn > Installera app.
+iPhone och iPad (Safari): Dela > Lägg till på hemskärmen.
+
+UPPDATERA KURSEN
+----------------
+Ladda upp den nya index.html. Öppna sedan sw.js och ändra raden
+  const VERSION = 'aif-v1';
+till 'aif-v2' (och så vidare vid nästa uppdatering), och ladda upp den
+också. Då hämtar installerade appar den nya versionen nästa gång de
+öppnas med internetanslutning.
+
+ATT TÄNKA PÅ
+------------
+Framsteg, självtest, checklistan och planen sparas på enheten. Appen och
+webbläsaren har var sin lagring på iPhone, så framsteg följer inte med
+mellan dem. Kopiera planen i pass 8 till ett dokument för att spara den.
+
+LICENS
+------
+AI Fluency Framework © Rick Dakan, Joseph Feller & Anthropic, licensierat
+under Creative Commons BY-NC-SA 4.0, bearbetat och utökat av Consid.
+Bearbetningen delas under samma licens. Övrigt innehåll är Consids eget.
+Avsnittet om EU:s AI Act är ingen juridisk rådgivning.
